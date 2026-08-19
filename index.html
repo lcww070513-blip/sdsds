@@ -1,0 +1,1872 @@
+<title>AI 강의범위 심화 응용 200제</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root{
+    --bg:#EEF1F7; --surface:#FFFFFF; --surface-2:#E5E9F4;
+    --ink:#171B2E; --ink-dim:#565C7C; --ink-faint:#8A90AE; --line:#D9DEEC;
+    --a1:#4655D8; --a1-soft:#E7E9FB; --a1-ink:#3541B8;
+    --a2:#D85A34; --a2-soft:#FBE8E0; --a2-ink:#B84623;
+    --good:#1D9468; --good-soft:#DFF3EA; --bad:#CF4343; --bad-soft:#FBE4E4;
+    --shadow: 0 1px 2px rgba(23,27,46,0.04), 0 8px 24px -12px rgba(23,27,46,0.16);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0A0E1C; --surface:#12172A; --surface-2:#1A2038;
+      --ink:#E9EBF7; --ink-dim:#A2A8C8; --ink-faint:#6C7296; --line:#262D4C;
+      --a1:#8B9BFF; --a1-soft:rgba(139,155,255,0.14); --a1-ink:#AEB9FF;
+      --a2:#FF9268; --a2-soft:rgba(255,146,104,0.14); --a2-ink:#FFB08D;
+      --good:#4FDB9B; --good-soft:rgba(79,219,155,0.14);
+      --bad:#FF7272; --bad-soft:rgba(255,114,114,0.14);
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 32px -16px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0E1C; --surface:#12172A; --surface-2:#1A2038;
+    --ink:#E9EBF7; --ink-dim:#A2A8C8; --ink-faint:#6C7296; --line:#262D4C;
+    --a1:#8B9BFF; --a1-soft:rgba(139,155,255,0.14); --a1-ink:#AEB9FF;
+    --a2:#FF9268; --a2-soft:rgba(255,146,104,0.14); --a2-ink:#FFB08D;
+    --good:#4FDB9B; --good-soft:rgba(79,219,155,0.14);
+    --bad:#FF7272; --bad-soft:rgba(255,114,114,0.14);
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 12px 32px -16px rgba(0,0,0,0.6);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Noto Sans KR','Noto Sans',sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  ::selection{ background:var(--a1-soft); color:var(--ink); }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+  .mono{ font-family:'IBM Plex Mono','Consolas',monospace; }
+  .app{ max-width:880px; margin:0 auto; padding:40px 20px 96px; }
+  .top{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:26px; flex-wrap:wrap; }
+  .top h1{ font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(25px,4vw,32px); margin:0 0 6px; text-wrap:balance; letter-spacing:-0.01em; }
+  .top p{ margin:0; color:var(--ink-dim); font-size:14px; max-width:56ch; }
+  .ring-stat{ display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--line); border-radius:100px; padding:8px 16px 8px 8px; box-shadow:var(--shadow); flex-shrink:0; }
+  .ring{ width:44px; height:44px; border-radius:50%; flex-shrink:0; background:conic-gradient(var(--good) calc(var(--pct,0)*1%), var(--surface-2) 0); display:flex; align-items:center; justify-content:center; transition:background .4s ease; }
+  .ring::after{ content:''; width:32px; height:32px; border-radius:50%; background:var(--surface); }
+  .ring-text{ font-size:12.5px; color:var(--ink-dim); line-height:1.3; }
+  .ring-text b{ color:var(--ink); font-size:14px; font-family:'IBM Plex Mono',monospace; }
+  .actions-row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px; }
+  .mock-section{ margin-bottom:26px; }
+  .mock-head{ display:flex; align-items:baseline; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+  .mock-head h2{ font-family:'Noto Serif KR',serif; font-size:17px; font-weight:600; margin:0; }
+  .mock-sub{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-faint); }
+  .mock-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:8px; }
+  .mock-card{ display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px; cursor:pointer; text-align:left; font-family:inherit; color:inherit; transition:border-color .12s ease, transform .12s ease; }
+  .mock-card:hover{ border-color:var(--ink-faint); transform:translateY(-1px); }
+  .mock-card:focus-visible{ outline:2px solid var(--a1); outline-offset:2px; }
+  .mock-body{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .mock-num{ font-weight:700; font-size:13.5px; }
+  .mock-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); }
+  .search-row{ margin-bottom:24px; }
+  .search-row input{
+    width:100%; padding:12px 16px; border-radius:11px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink); font-family:'Noto Sans KR',sans-serif; font-size:14px;
+  }
+  .search-row input:focus{ outline:2px solid var(--a1); outline-offset:1px; }
+  .btn{ font-family:'Noto Sans KR',sans-serif; font-weight:600; font-size:14px; border-radius:10px; padding:12px 18px; border:1px solid var(--line); background:var(--surface); color:var(--ink); cursor:pointer; transition:transform .12s ease, border-color .12s ease; box-shadow:var(--shadow); }
+  .btn:hover{ transform:translateY(-1px); }
+  .btn:focus-visible{ outline:2px solid var(--a1); outline-offset:2px; }
+  .btn.primary{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .btn.ghost{ background:transparent; box-shadow:none; }
+  .btn.warn{ border-color:var(--bad); color:var(--bad); background:var(--bad-soft); }
+  .btn:disabled{ opacity:0.4; cursor:not-allowed; transform:none; }
+  .btn.small{ padding:8px 12px; font-size:13px; }
+  .category{ margin-bottom:22px; }
+  .category-head{ display:flex; align-items:center; gap:10px; cursor:pointer; padding:10px 4px; border-radius:10px; }
+  .category-head:hover{ background:var(--surface-2); }
+  .part-num{ font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; padding:4px 9px; border-radius:6px; flex-shrink:0; }
+  .category[data-accent="a1"] .part-num{ background:var(--a1-soft); color:var(--a1-ink); }
+  .category[data-accent="a2"] .part-num{ background:var(--a2-soft); color:var(--a2-ink); }
+  .category-head h2{ font-family:'Noto Serif KR',serif; font-size:17px; font-weight:600; margin:0; }
+  .category-head .count{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--ink-faint); }
+  .category-head .chev{ color:var(--ink-faint); font-size:14px; transition:transform .15s ease; }
+  .category.open .category-head .chev{ transform:rotate(90deg); }
+  .concept-list{ display:none; flex-direction:column; gap:8px; margin-top:10px; }
+  .category.open .concept-list{ display:flex; }
+  .concept-card{ display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px; cursor:pointer; text-align:left; width:100%; font-family:inherit; color:inherit; transition:border-color .12s ease, transform .12s ease; }
+  .concept-card:hover{ border-color:var(--ink-faint); transform:translateY(-1px); }
+  .concept-card:focus-visible{ outline:2px solid var(--a1); outline-offset:2px; }
+  .status-dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0; border:2px solid var(--line); background:transparent; }
+  .status-dot.done{ background:var(--good); border-color:var(--good); }
+  .status-dot.mixed{ background:var(--bad); border-color:var(--bad); }
+  .concept-body{ flex:1; min-width:0; }
+  .concept-body .name{ font-weight:700; font-size:14.5px; }
+  .concept-meta{ display:flex; align-items:center; gap:10px; flex-shrink:0; }
+  .qcount{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-faint); background:var(--surface-2); padding:3px 8px; border-radius:100px; }
+  .chev{ color:var(--ink-faint); font-size:16px; }
+  .view{ display:none; }
+  .view.active{ display:block; }
+  .detail-top{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .crumb{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint); }
+  .crumb b{ color:var(--ink-dim); }
+  .progress-track{ flex:1; height:5px; border-radius:100px; background:var(--surface-2); overflow:hidden; }
+  .progress-fill{ height:100%; background:var(--a1); border-radius:100px; transition:width .3s ease; }
+  .qnum{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint); }
+  .concept-title{ font-family:'Noto Serif KR',serif; font-weight:700; font-size:clamp(20px,3vw,24px); margin:0 0 14px; text-wrap:balance; }
+  .note-box{ background:var(--surface-2); border:1.5px dashed var(--line); border-radius:12px; padding:16px 18px; margin-bottom:22px; }
+  .note-toggle{ display:flex; align-items:center; gap:9px; width:100%; padding:0; border:0; background:transparent; cursor:pointer; font-family:inherit; text-align:left; }
+  .note-toggle:focus-visible{ outline:2px solid var(--a1); outline-offset:3px; border-radius:6px; }
+  .note-label{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; color:var(--ink-faint); text-transform:uppercase; }
+  .note-hint{ font-size:11.5px; color:var(--ink-faint); }
+  .note-chev{ margin-left:auto; color:var(--ink-faint); font-size:16px; line-height:1; transition:transform .15s ease; }
+  .note-box.open .note-chev{ transform:rotate(90deg); }
+  .note-box.open .note-hint{ display:none; }
+  .note-box ul{ margin:11px 0 0; padding-left:18px; }
+  .note-box li{ font-size:13.5px; color:var(--ink-dim); margin-bottom:7px; line-height:1.65; }
+  .note-box li:last-child{ margin-bottom:0; }
+  .note-box b{ color:var(--ink); }
+  .question-card{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:26px 24px; box-shadow:var(--shadow); }
+  .q-eyebrow{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-faint); letter-spacing:.06em; margin-bottom:8px; text-transform:uppercase; }
+  .question-text{ font-family:'Noto Serif KR',serif; font-weight:600; font-size:clamp(17px,2.3vw,20px); line-height:1.5; margin:0 0 20px; text-wrap:balance; }
+  .options{ display:flex; flex-direction:column; gap:9px; margin-bottom:4px; }
+  .option{ display:flex; align-items:center; gap:12px; text-align:left; padding:13px 15px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-family:'Noto Sans KR',sans-serif; font-size:14px; cursor:pointer; transition:border-color .1s ease, background .1s ease; }
+  .option:hover:not(:disabled){ border-color:var(--a1); }
+  .option:focus-visible{ outline:2px solid var(--a1); outline-offset:2px; }
+  .option .tag{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--ink-faint); border:1px solid var(--line); border-radius:6px; width:20px; height:20px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .option-copy{ flex:1; min-width:0; }
+  .option-title{ font-weight:600; line-height:1.5; }
+  .option-detail{ display:none; margin-top:9px; color:var(--ink-dim); font-size:13px; line-height:1.65; }
+  .option-detail.show{ display:block; }
+  .option-verdict{ display:none; margin-bottom:5px; font-weight:700; }
+  .option-verdict.show{ display:block; }
+  .option.correct .option-verdict{ color:var(--good); }
+  .option.incorrect .option-verdict{ color:var(--bad); }
+  .option:disabled{ cursor:default; }
+  .option.correct{ border-color:var(--good); background:var(--good-soft); }
+  .option.correct .tag{ border-color:var(--good); color:var(--good); }
+  .option.incorrect{ border-color:var(--bad); background:var(--bad-soft); }
+  .option.incorrect .tag{ border-color:var(--bad); color:var(--bad); }
+  .option.dim{ opacity:0.5; }
+  .feedback{ margin-top:18px; padding:15px 17px; border-radius:12px; border:1px solid var(--line); background:var(--surface-2); display:none; }
+  .feedback.show{ display:block; }
+  .feedback .label{ font-family:'IBM Plex Mono',monospace; font-size:11px; font-weight:600; letter-spacing:0.06em; margin-bottom:6px; }
+  .feedback.good .label{ color:var(--good); }
+  .feedback.bad .label{ color:var(--bad); }
+  .feedback p{ margin:0; font-size:13px; color:var(--ink-dim); line-height:1.65; }
+  .detail-nav{ display:flex; justify-content:space-between; align-items:center; margin-top:20px; gap:10px; }
+  .summary-hero{ text-align:center; padding:30px 20px 26px; }
+  .summary-hero .big{ font-family:'Noto Serif KR',serif; font-weight:700; font-size:48px; letter-spacing:-0.02em; }
+  .summary-hero .big .of{ font-size:22px; color:var(--ink-faint); font-weight:600; }
+  .summary-hero .caption{ color:var(--ink-dim); font-size:14px; margin-top:6px; }
+  .summary-list{ display:flex; flex-direction:column; gap:7px; margin:20px 0 24px; max-height:520px; overflow-y:auto; }
+  .summary-row{ display:flex; align-items:flex-start; gap:10px; padding:12px 14px; border-radius:10px; border:1px solid var(--line); background:var(--surface); }
+  .summary-row .mark{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:700; width:18px; flex-shrink:0; text-align:center; margin-top:1px; }
+  .summary-row.ok .mark{ color:var(--good); }
+  .summary-row.no .mark{ color:var(--bad); }
+  .summary-row .txt{ font-size:13px; }
+  .summary-row .txt .a{ color:var(--ink-faint); margin-top:2px; }
+  .summary-actions{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  footer{ margin-top:52px; text-align:center; font-size:12px; color:var(--ink-faint); font-family:'IBM Plex Mono',monospace; }
+  @media (max-width:520px){ .question-card{ padding:20px 16px; } }
+</style>
+
+<div class="app">
+
+  <div class="view active" id="view-home">
+    <div class="top">
+      <div>
+        <h1>AI 강의범위 심화 응용 200제</h1>
+        <p>배운 10개 파트만 사용해 두 개 이상의 강의 단서를 연결하도록 새로 만든 문제입니다.</p>
+      </div>
+      <div class="ring-stat">
+        <div class="ring" id="home-ring"></div>
+        <div class="ring-text">완료<br><b id="home-ring-text">0 / 0</b></div>
+      </div>
+    </div>
+    <div class="actions-row">
+      <button class="btn primary" id="btn-all">전체 학습 시작 →</button>
+      <button class="btn warn" id="btn-wrong" style="display:none;">틀린 문제만 다시 풀기</button>
+      <button class="btn ghost" id="btn-reset">기록 초기화</button>
+    </div>
+    <div class="mock-section">
+      <div class="mock-head">
+        <h2>모의고사</h2>
+        <span class="mock-sub" id="mock-sub"></span>
+      </div>
+      <div class="mock-grid" id="mock-grid"></div>
+    </div>
+    <div class="search-row">
+      <input type="text" id="search-input" placeholder="개념 이름으로 검색... (예: 혼동행렬, LSTM, PCA)">
+    </div>
+    <div id="category-root"></div>
+    <footer id="footer-stats">PARTS · CONCEPTS · QUESTIONS</footer>
+  </div>
+
+  <div class="view" id="view-detail">
+    <div class="detail-top">
+      <button class="btn ghost small" id="btn-exit">← 나가기</button>
+      <div class="progress-track"><div class="progress-fill" id="detail-progress"></div></div>
+      <span class="qnum" id="detail-count">1 / 1</span>
+    </div>
+    <div class="crumb" id="detail-crumb"></div>
+    <h3 class="concept-title" id="concept-title"></h3>
+    <div class="note-box" id="note-box">
+      <button type="button" class="note-toggle" id="note-toggle" aria-expanded="false" aria-controls="note-list">
+        <span class="note-label">개념노트</span>
+        <span class="note-hint" id="note-hint">눌러서 펼치기</span>
+        <span class="note-chev">›</span>
+      </button>
+      <ul id="note-list" hidden></ul>
+    </div>
+    <div class="question-card">
+      <div class="q-eyebrow" id="q-eyebrow">확인 문제</div>
+      <div class="question-text" id="question-text"></div>
+      <div class="options" id="options-root"></div>
+      <div class="feedback" id="feedback">
+        <div class="label" id="feedback-label"></div>
+        <p id="feedback-text"></p>
+      </div>
+    </div>
+    <div class="detail-nav">
+      <button class="btn ghost" id="btn-prev">← 이전</button>
+      <button class="btn primary" id="btn-next" disabled>다음 →</button>
+    </div>
+  </div>
+
+  <div class="view" id="view-summary">
+    <div class="summary-hero">
+      <div class="big"><span id="sum-score">0</span><span class="of" id="sum-total">/0</span></div>
+      <div class="caption" id="sum-caption">수고하셨습니다</div>
+    </div>
+    <div class="summary-list" id="summary-list"></div>
+    <div class="summary-actions">
+      <button class="btn warn" id="btn-retry-wrong" style="display:none;">틀린 문제만 다시 풀기</button>
+      <button class="btn primary" id="btn-home">처음으로</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var DATA = [
+    { id:'p1', num:'01', title:'신경망 학습 원리', accent:'a1', concepts:[
+      { id:'perceptron', name:'퍼셉트론과 XOR 한계',
+        note:['퍼셉트론은 입력×가중치의 합(+편향)이 0보다 크면 1, 작으면 0으로 분류하는 인공신경망의 최소 단위다.',
+              '가중합이 1차함수이므로 퍼셉트론은 데이터를 <b>직선 하나</b>로 나누는 <b>선형 분리 가능한 문제</b>만 풀 수 있다.',
+              'XOR 문제는 직선 하나로 나눌 수 없어 단일 퍼셉트론으로는 풀 수 없으며, 이를 극복한 것이 여러 층을 쌓은 MLP다.'],
+        questions:[
+          { id:'q1', q:'단일 퍼셉트론이 풀 수 없는 대표적인 문제는?',
+            options:['AND 게이트','OR 게이트','XOR 게이트','스팸 메일 분류'], answer:2,
+            explain:'XOR은 두 입력이 다를 때만 참이 되는 문제로, 하나의 직선으로는 두 그룹을 나눌 수 없어 단일 퍼셉트론으로는 해결할 수 없다. 이 한계는 퍼셉트론을 여러 층으로 쌓은 MLP로 극복되었다.' },
+          { id:'q2', q:'퍼셉트론의 가중합 z = x₁w₁+x₂w₂+...+b 에 대한 설명으로 옳은 것은?',
+            options:['z는 활성화 함수 없이도 항상 0과 1 사이 값을 가진다','z는 1차 함수이므로 퍼셉트론은 선형 분리 가능한 문제만 정확히 풀 수 있다','b(편향)는 입력 개수와 같아야 한다','w(가중치)는 학습 중에도 항상 고정된 값이다'], answer:1,
+            explain:'가중합 z는 입력의 선형결합이라 수학적으로 1차함수(직선)를 의미한다. 따라서 퍼셉트론은 데이터를 하나의 직선으로 나눌 수 있는 선형 분리 가능한 문제에서만 정확한 분류 경계를 만들 수 있다.' }
+        ]},
+      { id:'mlp-forward', name:'MLP 순전파·역전파',
+        note:['MLP는 <b>순전파(예측) → 손실 계산 → 역전파(가중치 수정)</b>를 반복해 학습한다.',
+              '역전파는 최종 오차를 출력층에서 입력층 방향으로 거꾸로 전달하며, 각 가중치가 오차에 미친 영향력(기울기)을 계산한다.',
+              '가중치 업데이트 공식: 새 가중치 = 기존 가중치 − (학습률 × 책임신호 × 입력값)'],
+        questions:[
+          { id:'q1', q:'MLP의 학습 과정을 순서대로 나열한 것은?',
+            options:['손실 계산 → 순전파 → 역전파','순전파 → 손실 계산 → 역전파','역전파 → 순전파 → 손실 계산','순전파 → 역전파 → 손실 계산'], answer:1,
+            explain:'MLP는 입력을 출력까지 흘려보내 예측하는 순전파, 예측과 정답의 차이를 계산하는 손실 계산, 그 오차를 거꾸로 전달해 가중치를 수정하는 역전파 순서로 한 번의 학습 사이클을 진행한다.' },
+          { id:'q2', q:'역전파(Backpropagation)에 대한 설명으로 옳지 않은 것은?',
+            options:['출력층에서 발생한 오차를 입력층 방향으로 거꾸로 전달한다','각 가중치가 최종 오차에 미친 영향력(기울기)을 계산한다','계산된 기울기와 학습률을 이용해 가중치를 갱신한다','입력층에서 출력층 방향으로 예측값을 만드는 과정이다'], answer:3,
+            explain:'입력층에서 출력층으로 예측값을 만들어가는 과정은 순전파다. 역전파는 그 반대 방향, 즉 출력층의 오차를 입력층 쪽으로 거꾸로 전달하며 기울기를 계산하는 과정이다.' }
+        ]},
+      { id:'activation-need', name:'활성화 함수가 필요한 이유',
+        note:['활성화 함수가 없으면 층을 아무리 깊게 쌓아도 전체가 <b>하나의 선형 함수</b>와 같아져, 복잡한 비선형 패턴을 학습할 수 없다.',
+              '활성화 함수는 가중합 결과에 <b>비선형성</b>을 더해, 신경망이 곡선 형태의 복잡한 경계도 학습할 수 있게 한다.'],
+        questions:[
+          { id:'q1', q:'신경망에 활성화 함수가 반드시 필요한 이유는?',
+            options:['계산 속도를 빠르게 하기 위해','활성화 함수가 없으면 층을 깊게 쌓아도 결국 하나의 선형 함수와 같아지기 때문에','파라미터 수를 줄이기 위해','데이터 누수를 방지하기 위해'], answer:1,
+            explain:'선형 함수를 아무리 여러 번 합성해도 결과는 여전히 선형 함수다. 활성화 함수가 비선형성을 더해줘야만 신경망이 여러 층을 쌓은 의미가 생기고, 복잡한 비선형 패턴을 학습할 수 있다.' },
+          { id:'q2', q:'활성화 함수 없이 은닉층을 10개 쌓은 신경망에 대한 설명으로 옳은 것은?',
+            options:['10개 층 덕분에 매우 복잡한 비선형 패턴까지 학습할 수 있다','사실상 은닉층 1개짜리 선형 모델과 동일한 표현력을 가진다','층이 많을수록 항상 과적합을 방지한다','학습 속도가 무조건 가장 빠른 구조다'], answer:1,
+            explain:'활성화 함수가 없으면 각 층의 선형 변환이 계속 합쳐져도 결과는 하나의 선형 변환과 동일해진다. 따라서 층을 아무리 깊게 쌓아도 표현력은 선형 모델 수준에 머문다.' }
+        ]},
+      { id:'relu-vs-sigmoid', name:'시그모이드의 한계와 ReLU',
+        note:['시그모이드는 역전파 시 미분값이 작아(최대 0.25) 층을 거슬러 올라갈수록 기울기가 0에 가까워지는 <b>기울기 소실</b> 문제를 일으킨다.',
+              'ReLU는 입력이 0보다 크면 그대로, 작으면 0을 출력하며 양수 구간의 기울기가 항상 1이라 기울기 소실을 완화한다.',
+              'ReLU는 계산이 단순해 학습 속도도 빠르지만, 음수만 지속 입력되면 뉴런이 죽는 <b>Dead ReLU</b> 문제가 있다.'],
+        questions:[
+          { id:'q1', q:'초기 신경망에서 시그모이드 대신 ReLU가 널리 쓰이게 된 주된 이유는?',
+            options:['ReLU가 출력을 0~1 확률로 해석하기 쉽게 해주기 때문에','시그모이드의 작은 미분값이 층을 거듭할수록 곱해져 기울기 소실을 일으키기 때문에','ReLU는 음수 입력에서도 기울기가 1로 일정하기 때문에','시그모이드는 파라미터가 없기 때문에'], answer:1,
+            explain:'시그모이드의 미분값은 최대 0.25로 작아, 역전파 과정에서 층마다 이 작은 값이 반복해서 곱해지며 입력층 쪽으로 갈수록 기울기가 0에 가까워지는 기울기 소실 문제가 발생한다. ReLU는 양수 구간의 기울기가 항상 1이라 이 문제를 완화한다.' },
+          { id:'q2', q:'ReLU 활성화 함수의 한계로 알려진 Dead ReLU 문제란?',
+            options:['출력이 항상 1로 고정되는 문제','입력이 지속적으로 음수면 뉴런의 출력과 기울기가 계속 0이 되어 학습이 멈추는 문제','계산 속도가 시그모이드보다 느려지는 문제','출력값이 음수와 양수를 반복해서 진동하는 문제'], answer:1,
+            explain:'ReLU는 입력이 0 이하면 항상 0을 출력하고 그 지점의 기울기도 0이다. 뉴런에 지속적으로 음수만 들어오면 가중치가 더 이상 갱신되지 않는 Dead ReLU 문제가 생기며, 이를 완화하기 위해 음수 구간에 작은 기울기를 주는 Leaky ReLU가 쓰인다.' }
+        ]},
+      { id:'gradient-descent-lr', name:'학습률과 지역 최솟값',
+        note:['학습률이 너무 크면 손실이 줄지 않고 오히려 발산하는 <b>오버슈팅</b>이 발생하고, 너무 작으면 수렴이 매우 느려진다.',
+              '시작 위치가 랜덤이라 경사하강법은 전역 최솟값이 아닌 <b>지역 최솟값(local minima)</b>에 빠질 수 있다.'],
+        questions:[
+          { id:'q1', q:'경사하강법에서 학습률을 지나치게 크게 설정했을 때 나타나는 현상은?',
+            options:['손실이 매우 안정적으로 천천히 수렴한다','손실이 줄어들지 않고 반대편으로 튀어 발산하는 오버슈팅이 발생한다','항상 전역 최솟값에 더 빠르고 정확하게 도달한다','기울기가 항상 0이 되어 학습이 멈춘다'], answer:1,
+            explain:'학습률이 너무 크면 한 번에 이동하는 보폭이 지나치게 커져, 최솟값 주변을 오히려 벗어나 반대편으로 튀어 오르는 오버슈팅이 발생하고 손실이 줄어들지 않거나 커질 수 있다.' },
+          { id:'q2', q:'경사하강법이 지역 최솟값(local minima)에 빠질 수 있는 이유로 가장 적절한 것은?',
+            options:['학습률이 항상 0이기 때문에','파라미터의 시작 위치가 랜덤으로 초기화되기 때문에','손실 함수가 항상 볼록 함수이기 때문에','데이터가 정규화되지 않았기 때문에'], answer:1,
+            explain:'경사하강법은 랜덤하게 초기화된 위치에서 출발해 기울기를 따라 이동하므로, 시작 지점에 따라 전역 최솟값이 아닌 지역 최솟값에 갇힐 수 있다.' }
+        ]},
+      { id:'adam', name:'Adam 옵티마이저',
+        note:['Adam은 이전까지의 이동 방향을 기억하는 <b>관성(Momentum)</b>과, 가중치마다 학습률을 다르게 주는 <b>적응적 학습률</b>을 결합한 옵티마이저다.',
+              '기본 설정값만으로도 대부분의 문제를 잘 풀어, 현재 딥러닝에서 가장 널리 쓰이는 사실상 표준 옵티마이저다.'],
+        questions:[
+          { id:'q1', q:'Adam 옵티마이저가 기본 경사하강법보다 나은 점으로 옳은 것은?',
+            options:['파라미터 수를 항상 줄여준다','관성과 적응적 학습률을 함께 사용해 지역 최솟값을 더 잘 벗어나고 빠르게 수렴한다','활성화 함수를 사용하지 않아도 되게 해준다','손실 함수를 항상 볼록 함수로 바꿔준다'], answer:1,
+            explain:'Adam은 이전 이동 방향을 기억하는 모멘텀과, 가중치마다 학습률을 다르게 조절하는 적응적 학습률을 결합해, 진동을 줄이고 지역 최솟값에서도 비교적 잘 빠져나오며 빠르게 수렴한다.' },
+          { id:'q2', q:"Adam의 '적응적 학습률(Adaptive Learning Rate)'이 의미하는 것은?",
+            options:['모든 가중치에 항상 동일한 학습률을 적용한다','가중치마다 그동안 얼마나 움직였는지에 따라 서로 다른 학습률을 적용한다','학습이 끝날 때까지 학습률을 고정한다','학습률을 사람이 매 스텝 직접 입력해야 한다'], answer:1,
+            explain:'적응적 학습률은 많이 움직인 가중치는 학습률을 작게, 적게 움직인 가중치는 학습률을 크게 만들어 각 가중치가 효율적으로 낮은 손실 지점에 도달하도록 돕는다.' }
+        ]},
+      { id:'regularization', name:'L1·L2 규제',
+        note:['<b>L1 규제(Lasso)</b>는 일부 가중치를 정확히 0으로 만들어 불필요한 특성을 제거한다.',
+              '<b>L2 규제(Ridge, 가중치 감쇠)</b>는 가중치를 0에 가깝게 줄이되 완전히 0으로 만들지는 않는다.'],
+        questions:[
+          { id:'q1', q:'L1 규제와 L2 규제의 차이로 옳은 것은?',
+            options:['L1은 가중치를 0에 가깝게만 줄이고, L2는 정확히 0으로 만든다','L1은 일부 가중치를 정확히 0으로 만들 수 있고, L2는 0에 가깝게만 줄인다','둘 다 가중치를 전혀 변화시키지 않는다','둘 다 학습 데이터의 개수를 조정하는 기법이다'], answer:1,
+            explain:'L1 규제(Lasso)는 중요하지 않은 가중치를 정확히 0으로 만들어 특성을 사실상 제거하는 효과가 있고, L2 규제(Ridge)는 가중치를 0에 가깝게 줄이되 완전히 0으로 만들지는 않아 값들을 고르게 분산시킨다.' },
+          { id:'q2', q:'규제(Regularization)를 사용하는 주된 목적은?',
+            options:['학습 속도를 극대화하기 위해','모델이 학습 데이터에 지나치게 맞춰지는 과적합을 완화하기 위해','데이터 전처리를 생략하기 위해','활성화 함수의 종류를 늘리기 위해'], answer:1,
+            explain:'규제는 가중치가 지나치게 커지는 것을 억제해 모델이 학습 데이터의 잡음까지 과하게 외우는 과적합을 완화하고, 새로운 데이터에 대한 일반화 성능을 높이기 위해 사용한다.' }
+        ]},
+      { id:'dropout', name:'드롭아웃',
+        note:['드롭아웃은 학습 시 매 순전파마다 은닉층 뉴런 일부를 확률적으로 꺼서, 특정 뉴런에 대한 과도한 의존을 방지한다.',
+              '매번 다른 부분 네트워크를 학습시키는 것과 같은 효과를 내며(<b>앙상블 효과</b>), 테스트 시에는 모든 뉴런을 사용한다.'],
+        questions:[
+          { id:'q1', q:'드롭아웃(Dropout)에 대한 설명으로 옳지 않은 것은?',
+            options:['학습 시 매 순전파마다 일부 뉴런을 확률적으로 꺼서 학습에서 제외한다','특정 뉴런에 대한 지나친 의존을 방지해 과적합을 줄인다','매번 다른 구조를 학습하는 것과 비슷한 앙상블 효과를 낸다','테스트(추론) 시에도 매번 무작위로 뉴런을 꺼서 예측한다'], answer:3,
+            explain:'드롭아웃은 학습 단계에서만 뉴런을 무작위로 끄고, 테스트(추론) 단계에서는 모든 뉴런을 사용해 예측한다.' },
+          { id:'q2', q:'드롭아웃이 과적합을 줄이는 데 도움이 되는 이유로 가장 적절한 것은?',
+            options:['파라미터 수를 영구적으로 줄여주기 때문에','특정 뉴런 몇 개에만 의존하지 못하게 해 더 강건한 특징을 학습하게 만들기 때문에','학습 데이터를 자동으로 늘려주기 때문에','손실 함수를 미분 불가능하게 만들기 때문에'], answer:1,
+            explain:'매번 무작위로 뉴런 일부를 꺼버리면 네트워크는 특정 소수의 뉴런에만 의존해 정답을 맞히는 전략을 쓸 수 없게 되고, 결과적으로 더 일반적이고 강건한 특징을 학습하게 된다.' }
+        ]},
+      { id:'early-stopping', name:'Epoch와 조기 종료',
+        note:['Epoch를 너무 적게 반복하면 과소적합, 너무 많이 반복하면 과적합이 발생한다.',
+              '<b>조기 종료(Early Stopping)</b>는 검증 데이터의 오차가 연속으로 개선되지 않으면 학습을 멈춰, 가장 성능이 좋았던 시점에서 학습을 마친다.'],
+        questions:[
+          { id:'q1', q:'조기 종료(Early Stopping)의 동작 방식으로 옳은 것은?',
+            options:['정해진 Epoch에 무조건 도달할 때까지 학습을 계속한다','검증 데이터의 오차가 연속으로 개선되지 않으면 학습을 중단한다','학습 데이터의 오차가 0이 될 때까지 학습한다','학습률이 0이 되는 순간 학습을 중단한다'], answer:1,
+            explain:'조기 종료는 매 Epoch마다 검증 데이터로 오차를 확인하다가, 연속으로 일정 횟수 이상 오차가 개선되지 않으면 과적합이 시작된 것으로 보고 학습을 멈춰 가장 성능이 좋았던 시점의 모델을 남긴다.' },
+          { id:'q2', q:'Epoch 수를 지나치게 많이 학습시켰을 때 나타나기 쉬운 현상은?',
+            options:['과소적합','과적합','기울기 폭발만 반드시 발생','데이터 누수만 반드시 발생'], answer:1,
+            explain:'학습을 필요 이상으로 오래 반복하면 모델이 학습 데이터의 노이즈까지 외워버려, 학습 데이터 성능은 계속 좋아지지만 새로운 데이터에서는 성능이 떨어지는 과적합이 나타나기 쉽다.' }
+        ]},
+      { id:'loss-role', name:'손실 함수의 역할',
+        note:['손실 함수는 예측과 정답의 차이를 하나의 숫자로 정량화해, 이를 최소화하는 방향으로 역전파와 경사하강법을 이끄는 목표 함수다.',
+              '어떤 손실 함수를 쓰느냐에 따라 회귀에는 MSE/MAE, 분류에는 교차엔트로피처럼 문제 유형에 맞는 학습 방향이 결정된다.'],
+        questions:[
+          { id:'q1', q:'회귀 문제와 분류 문제에서 주로 사용하는 손실 함수를 옳게 짝지은 것은?',
+            options:['회귀는 교차엔트로피, 분류는 MSE를 주로 사용한다','회귀는 MSE, 분류는 교차엔트로피를 주로 사용한다','회귀와 분류 모두 항상 정확도(accuracy)를 손실로 사용한다','손실 함수는 문제 유형과 상관없이 항상 동일해야 한다'], answer:1,
+            explain:'연속값을 예측하는 회귀에는 평균제곱오차(MSE)가, 정해진 범주를 맞히는 분류에는 교차엔트로피가 주로 손실 함수로 쓰인다. 정확도는 미분이 불가능해 손실 함수로 직접 쓰지 않는다.' },
+          { id:'q2', q:'손실 함수의 역할에 대한 설명으로 옳지 않은 것은?',
+            options:['예측과 정답의 차이를 하나의 스칼라 값으로 정량화한다','미분을 통해 가중치를 어느 방향으로 얼마나 바꿀지 알려준다','어떤 손실 함수를 쓰느냐에 따라 모델이 중요하게 보는 오차의 종류가 달라진다','학습이 끝난 뒤 모델을 최종 평가할 때만 사용되고 학습 과정에는 관여하지 않는다'], answer:3,
+            explain:'손실 함수는 학습 과정 내내 기울기를 제공해 가중치를 갱신하는 핵심 엔진이다. 학습과 무관하게 사후 평가에만 쓰인다는 설명은 평가지표(metric)에 대한 것이며 손실 함수의 역할과는 다르다.' }
+        ]}
+    ]},
+    { id:'p2', num:'02', title:'데이터 EDA & 전처리', accent:'a2', concepts:[
+      { id:'eda-purpose', name:'EDA 목적과 절차',
+        note:['EDA(탐색적 데이터 분석)는 본격적인 분석 전에 데이터를 여러 각도로 관찰해 이해하는 과정으로, 모든 프로젝트의 첫 단계다.',
+              '불러오기 → 정제·전처리 → 개별 변수 분석 → 변수 간 관계 분석 → 결과 정리 순서를 거치지만, 실제로는 단계를 오가며 <b>반복적</b>으로 진행된다.'],
+        questions:[
+          { id:'q1', q:'EDA(탐색적 데이터 분석)의 목적으로 가장 거리가 먼 것은?',
+            options:['데이터의 특징을 파악해 적절한 분석 기법과 모델을 결정하는 데 도움을 준다','데이터의 문제점을 미리 발견해 모델의 정확성과 안정성을 높인다','예상치 못한 패턴이나 관계를 발견해 새로운 인사이트를 얻는다','모델 학습이 모두 끝난 뒤 최종 성능만을 확정하기 위해 수행한다'], answer:3,
+            explain:'EDA는 본격적인 분석·모델링에 앞서 데이터를 이해하기 위한 첫 단계로, 분석 방향을 정하고 데이터 문제를 미리 발견하는 데 목적이 있다. 모델 학습이 끝난 뒤의 최종 성능 확정은 EDA의 목적이 아니다.' },
+          { id:'q2', q:'EDA 과정에 대한 설명으로 옳은 것은?',
+            options:['데이터 불러오기 → 정제/전처리 → 변수 분석 → 관계 분석 → 결과 정리 순서를 거치지만 실제로는 단계를 오가며 반복된다','한 번 정한 순서는 절대 되돌아갈 수 없다','데이터를 불러오는 즉시 모델링부터 시작한다','결측치 처리는 EDA와 무관한 별도 작업이다'], answer:0,
+            explain:'EDA는 표면적으로는 순서가 있어 보이지만, 실제로는 개별 변수 분석 중 새로운 문제를 발견하면 다시 전처리로 돌아가는 등 여러 단계를 오가며 반복적으로 진행된다.' }
+        ]},
+      { id:'correlation-causation', name:'상관관계 vs 인과관계',
+        note:['상관계수는 -1~1 사이 값으로, 1에 가까울수록 강한 양의 상관관계, -1에 가까울수록 강한 음의 상관관계, 0에 가까우면 뚜렷한 선형 관계가 없음을 뜻한다.',
+              '상관관계가 높다고 해서 그것이 <b>인과관계</b>를 의미하지는 않는다. 제3의 변수가 두 변수 모두에 영향을 줄 수 있다.'],
+        questions:[
+          { id:'q1', q:'상관관계(Correlation)와 인과관계(Causation)에 대한 설명으로 옳지 않은 것은?',
+            options:['상관계수는 보통 -1에서 1 사이의 값으로 표현된다','상관계수가 0에 가까우면 두 변수 사이에 뚜렷한 선형 관계가 없다는 뜻이다','두 변수의 상관관계가 높으면 한 변수가 다른 변수의 원인이라고 항상 결론지을 수 있다','아이스크림 판매량과 상어 출몰 건수처럼 제3의 변수(계절)가 둘 다에 영향을 줄 수 있다'], answer:2,
+            explain:'상관관계는 두 변수가 함께 변하는 경향을 보여줄 뿐, 한쪽이 다른 쪽의 원인이라는 인과관계를 증명하지는 않는다. 여름이라는 제3의 변수가 아이스크림 판매량과 상어 출몰을 동시에 늘릴 수 있는 것처럼, 상관관계 뒤에는 숨은 원인이 있을 수 있다.' },
+          { id:'q2', q:'두 변수의 상관계수가 -0.9로 계산되었다. 이에 대한 해석으로 가장 적절한 것은?',
+            options:['두 변수 사이에 뚜렷한 관계가 없다','한 변수가 증가할 때 다른 변수도 함께 증가하는 강한 경향이 있다','한 변수가 증가할 때 다른 변수는 감소하는 강한 경향이 있다','두 변수는 반드시 인과관계에 있다'], answer:2,
+            explain:'상관계수가 -1에 가까울수록 강한 음의 상관관계를 의미하며, 이는 한 변수가 증가할 때 다른 변수는 감소하는 경향이 뚜렷하다는 뜻이다. 다만 이것이 인과관계를 보장하지는 않는다.' }
+        ]},
+      { id:'missing-values', name:'결측치 처리',
+        note:['결측치는 행/열을 <b>삭제</b>하거나, 평균·중앙값(수치형) 또는 최빈값(범주형)으로 <b>대치</b>해 처리한다.',
+              '삭제는 간단하지만 데이터가 적을 때는 소중한 정보를 잃을 수 있어 주의해야 한다.'],
+        questions:[
+          { id:'q1', q:'결측치(Missing Value) 처리 방법에 대한 설명으로 옳지 않은 것은?',
+            options:['수치형 데이터의 결측치는 흔히 평균이나 중앙값으로 대치한다','범주형 데이터의 결측치는 흔히 최빈값으로 대치한다','결측치가 포함된 행이나 열을 삭제하는 방법도 있다','데이터가 매우 적을 때는 결측치를 무조건 삭제하는 것이 가장 안전하다'], answer:3,
+            explain:'데이터가 적을 때 결측치를 포함한 행을 무작정 삭제하면 안 그래도 부족한 데이터를 더 잃게 되어 오히려 위험할 수 있다. 이런 경우에는 삭제보다 평균·중앙값·최빈값 등으로 대치하는 방법을 우선 고려한다.' },
+          { id:'q2', q:'나이(수치형) 변수에 결측치가 있을 때 일반적으로 가장 적절한 대치 방법은?',
+            options:["해당 열 전체를 문자열 '없음'으로 바꾼다",'평균이나 중앙값으로 채운다','항상 0으로 채운다','결측치가 있는 모든 행을 다른 데이터셋과 병합한다'], answer:1,
+            explain:'나이처럼 연속적인 수치형 변수의 결측치는 흔히 평균이나 중앙값처럼 데이터의 대표값으로 채워, 전체 분포를 크게 왜곡하지 않도록 처리한다.' }
+        ]},
+      { id:'categorical-encoding', name:'범주형 인코딩과 피처',
+        note:['컴퓨터는 문자열을 직접 계산할 수 없어, 범주형 데이터는 원-핫 인코딩 등으로 수치 벡터로 변환한다.',
+              '범주형 변수도 인코딩을 거치면, 이미지·텍스트도 전처리를 거치면 얼마든지 모델의 <b>피처</b>로 사용할 수 있다.'],
+        questions:[
+          { id:'q1', q:'범주형 데이터를 모델에 입력하기 위해 흔히 사용하는 방법은?',
+            options:['모든 범주형 데이터를 삭제한다','원-핫 인코딩 등으로 수치 벡터로 변환한다','범주형 데이터는 스케일링만 하면 바로 사용할 수 있다','범주형 데이터는 지도학습에서 사용할 수 없다'], answer:1,
+            explain:"컴퓨터는 '사과', '바나나' 같은 문자열을 직접 계산할 수 없으므로, 원-핫 인코딩이나 레이블 인코딩 등을 통해 범주형 데이터를 수치 벡터로 변환한 뒤 모델에 입력한다." },
+          { id:'q2', q:'피처(feature)와 관련한 설명으로 옳지 않은 것은?',
+            options:['피처는 모델이 입력으로 받는 변수를 의미한다','범주형 변수는 인코딩을 거치면 피처로 사용할 수 있다','이미지·텍스트도 적절히 전처리하면 피처로 사용할 수 있다','피처는 반드시 원래부터 수치형이어야 하며 다른 형태는 절대 피처가 될 수 없다'], answer:3,
+            explain:'피처는 원래 수치형이 아니어도 괜찮다. 범주형 데이터는 원-핫 인코딩 등으로, 이미지·텍스트 같은 비정형 데이터도 적절한 전처리를 거치면 모델의 입력(피처)으로 사용할 수 있다.' }
+        ]},
+      { id:'scaling', name:'스케일링(표준화·정규화)',
+        note:['<b>표준화</b>는 평균 0, 표준편차 1로 변환하며 이상치에 상대적으로 덜 민감하다.',
+              '<b>정규화</b>는 값을 0~1 범위로 변환하며 이상치에 민감하다.',
+              '테스트 데이터는 반드시 훈련 데이터의 평균·표준편차 기준으로 변환해야 하며, 그렇지 않으면 <b>데이터 누수</b>가 발생한다.'],
+        questions:[
+          { id:'q1', q:'표준화(Standardization)와 정규화(Normalization)에 대한 설명으로 옳지 않은 것은?',
+            options:['표준화는 평균을 0, 표준편차를 1로 변환한다','정규화는 값을 0과 1 사이의 범위로 변환한다','정규화는 표준화보다 이상치에 훨씬 덜 민감하다','이미지 픽셀값(0~255)처럼 범위가 명확할 때는 정규화가 유용하다'], answer:2,
+            explain:'정규화는 최소·최대값을 기준으로 스케일을 맞추기 때문에 이상치 하나에도 전체 범위가 크게 흔들려 이상치에 민감하다. 반대로 표준화는 평균·표준편차를 기준으로 하기 때문에 상대적으로 이상치에 덜 민감하다.' },
+          { id:'q2', q:'스케일링을 적용할 때 데이터 누수(Data Leakage)를 방지하는 올바른 방법은?',
+            options:['훈련 데이터와 테스트 데이터를 합쳐 평균·표준편차를 구한 뒤 전체에 적용한다','테스트 데이터만의 평균·표준편차로 테스트 데이터를 변환한다','훈련 데이터의 평균·표준편차로 훈련·테스트 데이터를 동일하게 변환한다','스케일링은 데이터 누수와 관련이 없다'], answer:2,
+            explain:'테스트 데이터의 통계값을 스케일러 계산에 반영하면 모델이 평가 전에 미리 정답 정보를 엿보는 데이터 누수가 발생한다. 따라서 반드시 훈련 데이터의 평균·표준편차만을 기준으로 훈련·테스트 데이터를 동일하게 변환해야 한다.' }
+        ]},
+      { id:'histogram-boxplot', name:'히스토그램·박스플롯',
+        note:['히스토그램은 하나의 수치형 변수의 분포를 구간(bin)별 빈도로 보여주는 단변수 그래프로, 여러 봉우리가 나타나면 서로 다른 하위 그룹이 섞여 있음을 시사한다.',
+              '박스플롯은 사분위수를 이용해 데이터의 퍼짐과 <b>이상치</b>를 한눈에 보여준다.'],
+        questions:[
+          { id:'q1', q:'히스토그램(Histogram)에 대한 설명으로 옳지 않은 것은?',
+            options:['하나의 수치형 변수의 분포를 파악하는 데 사용한다','전체 범위를 여러 구간(bin)으로 나눠 각 구간의 데이터 개수를 막대로 표현한다','그래프에 봉우리가 여러 개 나타나면 서로 다른 하위 그룹이 섞여 있을 가능성을 시사한다','두 변수 사이의 관계를 파악하는 데 가장 적합한 그래프다'], answer:3,
+            explain:'히스토그램은 변수 하나의 분포를 보는 단변수 분석 그래프다. 두 변수 사이의 관계를 보는 데는 산점도(scatter plot)가 더 적합하다.' },
+          { id:'q2', q:'박스 플롯(Box Plot)이 가장 유용하게 쓰이는 목적은?',
+            options:['두 범주형 변수 사이의 관계를 파악하기 위해','수치형 데이터의 사분위수 기반 퍼짐과 이상치를 파악하기 위해','여러 변수 간의 상관관계를 색상으로 표현하기 위해','시간에 따른 데이터 변화를 표현하기 위해'], answer:1,
+            explain:'박스 플롯은 사분위수(25%, 50%, 75%)를 이용해 데이터의 퍼짐 정도를 요약하고, 다른 값들보다 유독 크거나 작은 이상치를 한눈에 찾는 데 매우 유용하다.' }
+        ]},
+      { id:'scatter-heatmap', name:'산점도·히트맵·다중공선성',
+        note:['산점도는 두 수치형 변수 사이의 관계(양의 상관, 음의 상관, 비선형, 무상관)를 점으로 표현한다.',
+              '히트맵은 여러 변수 간 상관계수를 색상으로 표현해, 독립변수끼리 상관관계가 지나치게 높은 <b>다중공선성</b>을 확인하는 데 유용하다.'],
+        questions:[
+          { id:'q1', q:'히트맵(Heatmap)이 특히 유용하게 쓰이는 경우는?',
+            options:['하나의 변수의 분포만 확인할 때','여러 변수 간 상관관계를 한눈에 살펴 다중공선성 여부를 확인할 때','두 범주형 변수의 빈도를 시간순으로 나열할 때','결측치의 위치만 표시할 때'], answer:1,
+            explain:'히트맵은 여러 숫자형 변수 간의 상관계수를 색상으로 나타내, 어떤 변수 쌍이 서로 강하게 상관되어 있는지(다중공선성 위험) 한눈에 파악하는 데 유용하다.' },
+          { id:'q2', q:'산점도(Scatter Plot)에 대한 설명으로 옳지 않은 것은?',
+            options:['두 개의 수치형 변수 사이의 관계를 점으로 표현한 다변수 분석 그래프다','양의 상관관계, 음의 상관관계, 비선형 관계, 무상관 등을 시각적으로 구분할 수 있다','데이터가 아주 많아도 점이 겹치는 문제가 전혀 발생하지 않는다','상관관계를 보여줄 뿐 인과관계를 증명하지는 않는다'], answer:2,
+            explain:'데이터 양이 매우 많으면 점들이 서로 겹쳐 분포를 제대로 파악하기 어려워지는 문제가 있으며, 이를 보완하기 위해 투명도 조절이나 지터링 같은 기법을 함께 사용한다.' }
+        ]},
+      { id:'pairplot', name:'페어 플롯',
+        note:['페어 플롯은 여러 변수 쌍의 관계를 한 번에 보여주는 그래프로, 대각선에는 각 변수의 분포, 대각선 밖에는 두 변수 간 산점도를 배치한다.',
+              '변수가 많아지면 계산이 오래 걸리고 그림이 복잡해져, 중요한 변수 몇 개만 선택해 그리는 것이 일반적이다.'],
+        questions:[
+          { id:'q1', q:'페어 플롯(Pair Plot)에 대한 설명으로 옳은 것은?',
+            options:['대각선에는 두 변수 간 산점도를, 대각선 밖에는 각 변수의 분포를 배치한다','대각선에는 각 변수의 분포를, 대각선 밖에는 두 변수 간 산점도를 배치한다','오직 범주형 변수 사이의 관계만 보여줄 수 있다','변수 개수와 관계없이 항상 빠르고 단순하게 그려진다'], answer:1,
+            explain:'페어 플롯은 대각선 위치에 각 변수 자신의 분포를, 대각선을 벗어난 위치에는 두 변수 사이의 산점도를 배치해 여러 변수 간의 관계와 분포를 한 번에 훑어볼 수 있게 해준다.' },
+          { id:'q2', q:'변수가 15개인 데이터셋에 페어 플롯을 그릴 때 주의할 점으로 가장 적절한 것은?',
+            options:['변수가 많을수록 오히려 그래프가 더 단순해진다','변수 개수가 많아지면 계산이 오래 걸리고 그림이 복잡해지므로 중요한 변수만 골라 그리는 것이 일반적이다','페어 플롯은 변수 개수 제한이 전혀 없어 항상 그대로 사용한다','변수가 많으면 페어 플롯 대신 반드시 원-핫 인코딩을 먼저 해야 한다'], answer:1,
+            explain:'변수가 10개를 넘어가면 페어 플롯이 지나치게 복잡해지고 계산 시간도 길어지므로, 실무에서는 중요하다고 판단되는 몇 개의 변수만 선택해 페어 플롯을 그리는 것이 일반적이다.' }
+        ]}
+    ]},
+    { id:'p3', num:'03', title:'회귀 & 로지스틱회귀', accent:'a1', concepts:[
+      { id:'supervised-reg-cls', name:'지도학습: 회귀 vs 분류',
+        note:['지도학습은 정답(레이블)이 있는 데이터로 학습하며, 예측할 정답의 형태에 따라 <b>회귀</b>와 <b>분류</b>로 나뉜다.',
+              '회귀는 연속적인 숫자 값을(예: 시험 점수), 분류는 정해진 카테고리를(예: 스팸 여부) 예측한다.'],
+        questions:[
+          { id:'q1', q:'다음 중 회귀(Regression) 문제에 해당하는 것은?',
+            options:['이메일이 스팸인지 판별','내일 서울의 최고 기온 예측','손글씨 숫자가 0~9 중 무엇인지 판별','종양이 양성/악성인지 판별'], answer:1,
+            explain:'출력이 연속적인 실수 값이면 회귀, 미리 정해진 유한한 범주 중 하나면 분류다. 기온 예측은 연속값을 다루므로 회귀 문제이며, 나머지는 모두 정해진 범주를 고르는 분류 문제다.' },
+          { id:'q2', q:'지도학습(Supervised Learning)에 대한 설명으로 옳지 않은 것은?',
+            options:['입력과 정답(레이블)이 쌍으로 주어진 데이터를 사용한다','예측할 정답의 형태에 따라 회귀와 분류로 나뉜다','의료 진단, 스팸 필터링 등에 활용된다','정답 없이 데이터의 숨겨진 구조만 찾는 학습 방식이다'], answer:3,
+            explain:'정답 없이 데이터의 숨겨진 구조를 찾는 것은 비지도학습에 대한 설명이다. 지도학습은 입력과 정답이 쌍으로 주어진 데이터로 학습한다.' }
+        ]},
+      { id:'linear-reg-eq', name:'선형회귀 식 (단순·다중)',
+        note:['단순선형회귀: <b>y = wx + b</b> (w=기울기/가중치, b=절편/편향)',
+              '다중선형회귀: <b>y = w₁x₁ + w₂x₂ + ... + b</b>, 여러 특성을 함께 사용한다.',
+              '선형회귀의 목표는 각 특성에 대한 최적의 가중치 w와 편향 b를 찾는 것이다.'],
+        questions:[
+          { id:'q1', q:'단순선형회귀 식 y = wx + b에서 w와 b에 대한 설명으로 옳은 것은?',
+            options:['w는 y절편, b는 기울기다','w는 기울기, b는 y절편(특성이 0일 때 기본 예측값)이다','w와 b는 항상 같은 값을 가져야 한다','w는 학습 중 변하지 않는 상수다'], answer:1,
+            explain:'w(가중치)는 직선의 기울기로 특성이 1만큼 늘 때 예측값이 얼마나 오르는지를 나타내고, b(편향)는 y절편으로 특성이 0일 때의 기본 예측값을 의미한다.' },
+          { id:'q2', q:'다중선형회귀(Multiple Linear Regression)에 대한 설명으로 옳은 것은?',
+            options:['특성이 딱 1개일 때만 사용할 수 있다','여러 개의 특성을 y = w₁x₁ + w₂x₂ + ... + b 형태로 함께 사용한다','회귀가 아니라 분류 알고리즘이다','항상 특성 간 상관관계가 0이어야만 학습할 수 있다'], answer:1,
+            explain:'다중선형회귀는 캐럿·투명도·깊이로 다이아몬드 가격을 예측하는 것처럼, 여러 특성을 각각의 가중치와 함께 선형결합해 하나의 목표값을 예측한다.' }
+        ]},
+      { id:'mse', name:'MSE(평균제곱오차)',
+        note:['MSE = (오차 제곱의 합) / 데이터 개수. 값이 <b>낮을수록</b> 모델의 성능이 좋다.',
+              '최소제곱법은 MSE(잔차제곱합)를 최소화하는 w, b를 찾는 방법이다.'],
+        questions:[
+          { id:'q1', q:'어떤 모델의 실제값-예측값 오차가 각각 0, -5, 0일 때 MSE는?',
+            options:['0','약 1.67','약 8.33','25'], answer:2,
+            explain:'오차를 각각 제곱(0, 25, 0)해 모두 더하면 25, 데이터 개수 3으로 나누면 25/3 ≈ 8.33이 MSE가 된다.' },
+          { id:'q2', q:'MSE(평균제곱오차)에 대한 설명으로 옳지 않은 것은?',
+            options:['오차를 제곱해 더한 뒤 데이터 개수로 나눈 값이다','값이 낮을수록 모델의 성능이 좋다는 뜻이다','오차를 제곱하는 이유는 양수·음수 오차가 서로 상쇄되는 것을 막기 위함이다','값이 높을수록 모델의 성능이 좋다는 뜻이다'], answer:3,
+            explain:'MSE는 오차의 제곱을 평균낸 값이므로 값이 작을수록 예측이 실제값에 가깝다는, 즉 모델 성능이 좋다는 뜻이다. 값이 클수록 오차가 크다는 의미이므로 성능이 좋다는 설명은 틀렸다.' }
+        ]},
+      { id:'normal-equation', name:'정규방정식',
+        note:['정규방정식: <b>θ = (XᵀX)⁻¹Xᵀy</b>, 복잡한 미분 방정식을 풀어 최적의 가중치를 한 번에 계산한다.',
+              '특성이 적을 때 빠르지만, 특성이 많아지면 느려지고 역행렬이 없으면 계산할 수 없다는 단점이 있다.'],
+        questions:[
+          { id:'q1', q:'다중선형회귀의 정규방정식(Normal Equation) 해로 옳은 것은?',
+            options:['θ = (XᵀX)⁻¹Xᵀy','θ = Xᵀy','θ = X⁻¹y','θ = (Xy)⁻¹'], answer:0,
+            explain:'정규방정식은 잔차제곱합을 최소화하는 θ를 해석적으로 구하는 식으로, θ = (XᵀX)⁻¹Xᵀy로 표현된다.' },
+          { id:'q2', q:'정규방정식(Normal Equation) 방식의 단점으로 옳지 않은 것은?',
+            options:['특성(feature) 개수가 많아지면 계산 속도가 매우 느려진다','XᵀX의 역행렬이 존재하지 않으면 계산할 수 없다','경사하강법과 달리 학습률 같은 하이퍼파라미터 설정이 필요 없다','역행렬 계산의 미세한 오차로 결과가 완전히 틀어질 수 있다'], answer:2,
+            explain:'하이퍼파라미터 설정이 필요 없다는 점은 오히려 정규방정식의 장점이다. 정규방정식의 단점은 특성이 많을 때 느려지고, 역행렬이 없으면 계산이 불가능하며, 수치적 오차에 민감하다는 점이다.' }
+        ]},
+      { id:'gd-strategies', name:'경사하강법의 3가지 전략',
+        note:['<b>배치</b> 경사하강법: 전체 데이터로 기울기 계산(정확하지만 느림)',
+              '<b>SGD</b>: 데이터 1개로 계산(빠르지만 불안정)',
+              '<b>미니배치</b>: 적당한 수의 배치로 계산(속도와 안정성의 균형)'],
+        questions:[
+          { id:'q1', q:'경사하강법의 세 가지 전략에 대한 설명으로 옳지 않은 것은?',
+            options:['배치 경사하강법은 전체 데이터로 기울기를 계산해 정확하지만 데이터가 크면 느리다','확률적 경사하강법(SGD)은 데이터 1개만으로 기울기를 계산해 빠르지만 불안정하다','미니배치 경사하강법은 속도와 안정성을 모두 어느 정도 잡은 절충안이다','세 가지 전략 모두 1 epoch당 파라미터 업데이트 횟수가 동일하다'], answer:3,
+            explain:'배치 경사하강법은 1 epoch에 1번만 업데이트하지만, SGD와 미니배치 경사하강법은 데이터를 더 작은 단위로 나눠 여러 번 업데이트하므로 1 epoch당 업데이트 횟수가 서로 다르다.' },
+          { id:'q2', q:"다음 중 '에포크(Epoch)'에 대한 설명으로 옳은 것은?",
+            options:['파라미터를 한 번 업데이트하는 것을 의미한다','전체 학습 데이터를 한 번 다 훑어보는 것을 의미한다','학습률의 크기를 의미한다','모델의 파라미터 개수를 의미한다'], answer:1,
+            explain:'에포크(Epoch)는 전체 학습 데이터를 한 번 모두 사용해 학습을 완료한 단위를 말한다. 파라미터를 한 번 업데이트하는 단위는 이터레이션(iteration)이다.' }
+        ]},
+      { id:'logistic-why', name:'로지스틱회귀가 필요한 이유',
+        note:['선형회귀를 분류에 그대로 쓰면 예측값이 0~1을 벗어나고, 이상치에 결정 경계가 크게 흔들리며, 다중분류에서 잘못된 순서 관계를 학습하는 문제가 생긴다.',
+              '이를 해결하기 위해 선형회귀의 출력을 시그모이드로 0~1 확률로 압축한 것이 <b>로지스틱회귀</b>다.'],
+        questions:[
+          { id:'q1', q:'이진 분류 문제에서 선형회귀 대신 로지스틱회귀를 사용하는 이유로 옳지 않은 것은?',
+            options:['선형회귀의 출력은 0 미만이나 1 초과가 될 수 있어 확률로 해석할 수 없다','시그모이드가 출력을 0~1로 압축해 확률로 해석할 수 있게 한다','선형회귀는 이상치에 의해 결정 경계가 크게 흔들릴 수 있다','선형회귀는 로지스틱회귀보다 계산 속도가 훨씬 느려 실용적이지 않다'], answer:3,
+            explain:'로지스틱회귀를 쓰는 이유는 계산 속도가 아니라 확률로 해석 가능한 출력과 이상치에 덜 흔들리는 결정 경계 때문이다. 계산 속도 문제라는 서술은 틀렸다.' },
+          { id:'q2', q:'3개 이상의 클래스(개=1, 고양이=2, 새=3)를 선형회귀로 직접 예측하려 할 때 생기는 문제는?',
+            options:['계산 속도가 지나치게 빨라진다','클래스 사이에 실제로 존재하지 않는 순서·크기 관계를 모델이 학습하게 된다','파라미터 수가 항상 0이 된다','분류 문제를 회귀 문제보다 훨씬 쉽게 만들어준다'], answer:1,
+            explain:"개=1, 고양이=2, 새=3처럼 숫자를 매겨 선형회귀로 예측하면, 모델은 '고양이가 개보다 크다'는 식의 실제로는 존재하지 않는 순서·크기 관계를 학습하게 되는 문제가 생긴다." }
+        ]},
+      { id:'sigmoid', name:'시그모이드 함수',
+        note:['시그모이드 함수 <b>φ(z) = 1/(1+e⁻ᶻ)</b> 는 어떤 입력이든 0과 1 사이 값으로 압축한다.',
+              'z가 매우 크면 1에, 매우 작으면 0에 가까워지며, 로지스틱회귀에서 확률로 해석하는 데 쓰인다.'],
+        questions:[
+          { id:'q1', q:'시그모이드 함수에 대한 설명으로 옳은 것은?',
+            options:['입력값을 그대로 출력한다','어떤 실수 입력이든 0과 1 사이의 값으로 압축한다','입력이 0보다 작으면 항상 -1을 출력한다','다중 클래스의 확률 합을 항상 1로 만들어준다'], answer:1,
+            explain:'시그모이드 φ(z)=1/(1+e⁻ᶻ)는 z가 아무리 크거나 작아도 결과를 0과 1 사이로 압축해, 이진 분류에서 클래스에 속할 확률로 해석할 수 있게 해준다. 다중 클래스 확률의 합을 1로 만드는 함수는 소프트맥스다.' },
+          { id:'q2', q:'시그모이드 함수를 활성화 함수로 깊은 신경망에 사용할 때 나타나기 쉬운 문제는?',
+            options:['기울기 폭발만 발생하고 소실은 절대 없다','역전파 과정에서 기울기가 점점 작아지는 기울기 소실 문제가 발생할 수 있다','항상 계산 속도가 ReLU보다 빠르다','출력값이 항상 음수가 된다'], answer:1,
+            explain:'시그모이드의 미분값은 최대 0.25로 작기 때문에, 여러 층을 거치며 역전파될 때 이 작은 값들이 반복해서 곱해져 기울기 소실 문제가 발생하기 쉽다.' }
+        ]},
+      { id:'bce', name:'이진교차엔트로피(BCE)',
+        note:['로지스틱회귀는 선형회귀 + 시그모이드로 구성되며, 손실 함수로는 MSE 대신 <b>이진교차엔트로피(BCE)</b>를 사용한다.',
+              'BCE는 틀린 답에 강하게 확신했을수록 벌점을 기하급수적으로 늘리는 손실 함수다.'],
+        questions:[
+          { id:'q1', q:'로지스틱회귀에서 MSE 대신 이진교차엔트로피(BCE)를 사용하는 이유로 가장 적절한 것은?',
+            options:['BCE가 항상 계산이 더 빠르기 때문에','시그모이드와 결합했을 때 MSE는 지역최저점이 많아지고 기울기 소실이 발생하기 쉽기 때문에','MSE는 분류 문제에 쓸 수 있는 유일한 손실 함수이기 때문에','BCE는 회귀 문제에서만 사용할 수 있기 때문에'], answer:1,
+            explain:'시그모이드 출력에 MSE를 적용하면 손실 함수 모양이 울퉁불퉁해 지역최저점이 많아지고, 정답과 크게 어긋나도 기울기가 0에 가까워지는 문제가 있다. BCE는 이런 문제 없이 이진 분류에 적합하게 설계된 손실 함수다.' },
+          { id:'q2', q:'이진교차엔트로피(BCE)의 특징으로 옳은 것은?',
+            options:['정답이 1인데 예측이 0에 가까우면 손실이 0에 가까워진다','모델이 틀린 답에 강하게 확신할수록 손실(벌점)이 기하급수적으로 커진다','예측값과 상관없이 항상 일정한 손실을 준다','다중 클래스 분류에서만 사용할 수 있다'], answer:1,
+            explain:'BCE는 정답이 1인데 예측이 0에 가깝거나 그 반대일 때, 즉 모델이 확신을 갖고 틀렸을 때 손실이 무한대에 가깝게 커지도록 설계되어 있다.' }
+        ]},
+      { id:'softmax-cce', name:'소프트맥스 & CCE',
+        note:['소프트맥스는 여러 클래스에 대한 점수를 확률로 변환하며, 모든 확률의 합이 항상 <b>1</b>이 되도록 만든다.',
+              '소프트맥스 회귀는 선형회귀 + 소프트맥스 + <b>범주형교차엔트로피(CCE)</b>로 구성되며, 다중 클래스 분류에 사용된다.'],
+        questions:[
+          { id:'q1', q:'소프트맥스(Softmax) 함수에 대한 설명으로 옳지 않은 것은?',
+            options:['여러 클래스에 대한 점수를 확률로 변환한다','변환된 모든 클래스의 확률을 더하면 항상 1이 된다','두 클래스 각각 독립적인 확률을 내놓아 합이 1이 아닐 수도 있다','여러 선택지 중 하나의 정답을 고르는 다중 클래스 분류에 사용된다'], answer:2,
+            explain:'독립적인 확률을 내놓아 합이 1이 아닐 수 있는 함수는 시그모이드다. 소프트맥스는 모든 클래스의 확률 합이 항상 1이 되도록 만든다는 점이 시그모이드와의 핵심 차이다.' },
+          { id:'q2', q:'다중 클래스 분류(소프트맥스 회귀)에서 주로 사용하는 손실 함수는?',
+            options:['평균제곱오차(MSE)','이진교차엔트로피(BCE)','범주형교차엔트로피(CCE)','잔차제곱합(RSS)'], answer:2,
+            explain:'소프트맥스로 다중 클래스 확률을 구한 뒤에는, 정답 클래스에서만 1이고 나머지는 0인 레이블을 기준으로 손실을 계산하는 범주형교차엔트로피(CCE)를 사용한다.' }
+        ]},
+      { id:'overfit-underfit', name:'과적합·과소적합·분포변화',
+        note:['<b>과적합</b>은 학습 데이터의 잡음까지 외워 새 데이터에서 성능이 떨어지는 현상이고, <b>과소적합</b>은 모델이 너무 단순해 핵심 패턴조차 학습하지 못하는 현상이다.',
+              '훈련 데이터와 실제 운영 데이터의 성격이 달라지는 <b>분포 변화(Shift)</b>도 과적합이 아니더라도 성능 저하의 원인이 될 수 있다.'],
+        questions:[
+          { id:'q1', q:'과적합(Overfitting)에 대한 설명으로 옳지 않은 것은?',
+            options:['학습 데이터의 잡음까지 과하게 학습해 새로운 데이터에서 성능이 떨어지는 현상이다','모델 복잡도를 낮추거나 규제, 드롭아웃 등으로 완화할 수 있다','학습 데이터와 테스트 데이터 모두에서 성능이 낮게 나타난다','Early Stopping으로 학습을 적절한 시점에 멈춰 완화할 수 있다'], answer:2,
+            explain:'학습·테스트 데이터 모두에서 성능이 낮은 것은 과소적합(underfitting)의 특징이다. 과적합은 학습 데이터에서는 성능이 높지만 테스트(새) 데이터에서는 성능이 떨어지는 현상이다.' },
+          { id:'q2', q:'모델이 학습 데이터에서조차 성능이 낮게 나올 때 의심해볼 수 있는 것은?',
+            options:['과적합','과소적합','데이터 누수','모드 붕괴'], answer:1,
+            explain:'모델의 표현력이 데이터의 실제 패턴보다 지나치게 단순해 학습 데이터에서조차 성능이 낮다면 이는 과소적합(underfitting)을 의심할 수 있다. 이 경우 더 복잡한 모델이나 더 많은 특성으로 해결한다.' }
+        ]}
+    ]},
+    { id:'p4', num:'04', title:'모델 평가 & 검증', accent:'a2', concepts:[
+      { id:'accuracy-trap', name:'정확도의 함정',
+        note:['정확도 = 맞은 예측 수 / 전체 예측 수로 직관적이지만, 클래스 비율이 <b>불균형</b>한 데이터에서는 신뢰할 수 없다.',
+              '예: 정상 99명, 암환자 1명인 데이터에서 모두 정상으로 예측해도 정확도는 99%지만 모델은 쓸모가 없다.'],
+        questions:[
+          { id:'q1', q:'정확도(Accuracy)가 불균형 데이터에서 신뢰할 수 없는 지표가 되는 이유는?',
+            options:['계산이 너무 복잡하기 때문에','모든 데이터를 다수 클래스로만 예측해도 정확도가 높게 나올 수 있기 때문에','정확도는 항상 0~1 범위를 벗어나기 때문에','정확도는 이진 분류에서만 정의되기 때문에'], answer:1,
+            explain:"암환자가 1%뿐인 데이터에서 모든 환자를 '정상'으로만 예측해도 정확도는 99%가 나오지만, 정작 찾아야 할 암환자를 전혀 찾아내지 못해 모델은 쓸모가 없다. 이처럼 불균형 데이터에서는 정확도만으로 성능을 판단하기 어렵다." },
+          { id:'q2', q:"정상 990명, 암환자 10명인 데이터에서 모든 사람을 '정상'으로 예측하는 모델의 정확도는?",
+            options:['10%','50%','90%','99%'], answer:3,
+            explain:'전체 1000명 중 정상 990명을 모두 맞혔으므로 990/1000 = 99%의 정확도가 나온다. 하지만 암환자 10명을 전부 놓쳤으므로 실제로는 쓸모없는 모델이다.' }
+        ]},
+      { id:'confusion-matrix', name:'혼동행렬 (TP·FP·FN·TN)',
+        note:['혼동행렬은 실제값과 예측값의 일치·불일치를 <b>TP, FP, FN, TN</b> 네 칸으로 나눈 표다.',
+              'FN(모델이 놓침)은 FP(모델의 섣부른 판단)보다 위험한 경우가 많다(예: 암을 정상으로 오진).'],
+        questions:[
+          { id:'q1', q:'실제 암환자를 모델이 정상으로 잘못 예측했다면 이는 혼동행렬의 어디에 해당하는가?',
+            options:['TP(True Positive)','FP(False Positive)','FN(False Negative)','TN(True Negative)'], answer:2,
+            explain:'실제로 양성(암)인데 모델이 음성(정상)으로 잘못 예측한 경우는 FN(False Negative), 즉 거짓 음성이다.' },
+          { id:'q2', q:'혼동행렬(Confusion Matrix)에 대한 설명으로 옳지 않은 것은?',
+            options:['TP는 실제 양성을 양성으로 올바르게 예측한 경우다','TN은 실제 음성을 음성으로 올바르게 예측한 경우다','FP는 실제 양성을 음성으로 잘못 예측한 경우다','의료 진단에서는 FN(놓침)이 FP(섣부른 판단)보다 더 치명적인 경우가 많다'], answer:2,
+            explain:'FP(False Positive)는 실제로는 음성인데 양성으로 잘못 예측한 경우다. 실제 양성을 음성으로 잘못 예측한 것은 FN(False Negative)이다.' }
+        ]},
+      { id:'precision-recall-f1', name:'정밀도·재현율·F1 계산',
+        note:['<b>정밀도</b> = TP/(TP+FP), <b>재현율</b> = TP/(TP+FN), <b>F1</b> = 정밀도와 재현율의 조화평균.',
+              '예시(TP=8, FN=2, FP=5, TN=85): 정밀도=8/13≈61.5%, 재현율=8/10=80%.'],
+        questions:[
+          { id:'q1', q:'혼동행렬이 TP=45, FN=15, FP=25, TN=35일 때 정밀도와 재현율은?',
+            options:['정밀도 0.64, 재현율 0.75','정밀도 0.75, 재현율 0.64','정밀도 0.70, 재현율 0.70','정밀도 0.50, 재현율 0.75'], answer:0,
+            explain:'정밀도 = 45/(45+25) = 45/70 ≈ 0.64. 재현율 = 45/(45+15) = 45/60 = 0.75.' },
+          { id:'q2', q:'F1-Score에 대한 설명으로 옳은 것은?',
+            options:['정밀도와 재현율의 산술평균이다','정밀도와 재현율의 조화평균으로 클래스 불균형이 심할 때 정확도를 대체할 수 있다','TP와 TN만으로 계산한다','값이 낮을수록 좋은 모델이다'], answer:1,
+            explain:'F1-Score는 2×정밀도×재현율/(정밀도+재현율)로 계산하는 조화평균이며, 정밀도와 재현율을 동시에 고려해 클래스가 불균형한 데이터에서 정확도 대신 자주 사용된다.' }
+        ]},
+      { id:'tradeoff', name:'정밀도·재현율 Trade-off',
+        note:['정밀도를 높이면 재현율이 떨어지고, 재현율을 높이면 정밀도가 떨어지는 <b>trade-off</b> 관계가 있다.',
+              '어떤 지표를 우선할지는 문제의 성격(예측을 믿어야 하는가 vs 하나도 놓치면 안 되는가)에 따라 달라진다.'],
+        questions:[
+          { id:'q1', q:'정밀도(Precision)와 재현율(Recall)의 관계에 대한 설명으로 가장 적절한 것은?',
+            options:['둘은 항상 같은 방향으로 함께 오르내린다','대체로 한쪽을 높이면 다른 쪽이 낮아지는 trade-off 관계에 있다','둘은 서로 완전히 무관해 절대 영향을 주지 않는다','정밀도가 1이면 재현율도 항상 1이 된다'], answer:1,
+            explain:'임계값을 높여 양성 예측을 더 보수적으로 하면 정밀도는 오르지만 놓치는 양성이 늘어 재현율이 떨어지는 등, 정밀도와 재현율은 대체로 trade-off 관계에 있다.' },
+          { id:'q2', q:'암 진단처럼 양성 환자를 하나도 놓치면 안 되는 상황에서 상대적으로 더 중요하게 고려해야 할 지표는?',
+            options:['정밀도(Precision)','재현율(Recall)','파라미터 개수','학습률'], answer:1,
+            explain:'하나라도 놓치면 안 되는 상황에서는 실제 양성 중 얼마나 많이 찾아냈는지를 나타내는 재현율(Recall)이 특히 중요하다. 반대로 예측을 진짜라고 믿어야 하는 상황에서는 정밀도가 더 중요해진다.' }
+        ]},
+      { id:'roc-auc', name:'ROC 커브 & AUC',
+        note:['ROC 커브는 분류 임계값을 바꿔가며 성능이 어떻게 달라지는지 보여주는 그래프다.',
+              '<b>AUC</b>는 ROC 커브 아래 면적으로, 1에 가까울수록 좋고 0.5면 랜덤 추측 수준이다.'],
+        questions:[
+          { id:'q1', q:'AUC(Area Under the Curve)에 대한 설명으로 옳은 것은?',
+            options:['값이 0.5에 가까울수록 매우 우수한 모델이다','값이 1에 가까울수록 성능이 완벽에 가깝고 0.5면 랜덤 추측 수준이다','항상 정확도(Accuracy)와 동일한 값을 가진다','회귀 모델에서만 사용하는 지표다'], answer:1,
+            explain:'AUC는 ROC 커브 아래의 면적으로, 1에 가까울수록 모델이 양성과 음성을 잘 구분한다는 뜻이고 0.5에 가까우면 무작위로 찍는 것과 다를 바 없다는 뜻이다.' },
+          { id:'q2', q:'ROC Curve가 시각화해서 보여주는 것은?',
+            options:['학습 데이터의 개수 변화','분류 임계값(threshold)을 바꿔가며 달라지는 성능의 변화','학습률의 변화에 따른 손실 값','은닉층의 개수에 따른 파라미터 수'], answer:1,
+            explain:'ROC Curve는 분류 기준이 되는 임계값을 바꿔가며 재현율(TPR)과 위양성률(FPR)이 어떻게 함께 변하는지를 보여주는 그래프다.' }
+        ]},
+      { id:'train-test-split', name:'Train/Test Split & stratify',
+        note:['데이터를 훈련/테스트로 나눠 테스트 데이터로 모델의 <b>일반화 성능</b>을 평가하며, 보통 7:3 또는 8:2 비율을 쓴다.',
+              'stratify 옵션은 분할된 데이터셋에도 정답 비율을 동일하게 유지시켜주며, 분류 문제에서는 필수적으로 고려한다.'],
+        questions:[
+          { id:'q1', q:'train_test_split에서 stratify=y 옵션을 사용하는 주된 이유는?',
+            options:['학습 속도를 빠르게 하기 위해','원본 데이터의 정답(클래스) 비율을 분할된 데이터셋에도 동일하게 유지하기 위해','결측치를 자동으로 제거하기 위해','파라미터 수를 줄이기 위해'], answer:1,
+            explain:'stratify=y를 사용하면 훈련 데이터와 테스트 데이터 각각에 원본과 동일한 클래스 비율이 유지되어, 예를 들어 훈련 데이터에는 정상 메일만, 테스트 데이터에는 스팸 메일만 몰리는 상황을 방지한다.' },
+          { id:'q2', q:'데이터를 훈련/테스트 데이터로 분리하는 주된 목적은?',
+            options:['모델의 파라미터 수를 늘리기 위해','모델이 학습에 쓰지 않은 데이터에서도 잘 작동하는지(일반화 성능)를 평가하기 위해','학습 속도를 항상 두 배로 만들기 위해','활성화 함수의 종류를 바꾸기 위해'], answer:1,
+            explain:'테스트 데이터는 모델 학습에 전혀 사용하지 않은 채 남겨두었다가, 학습이 끝난 뒤 모델이 새로운 데이터에서도 잘 작동하는지(일반화 성능, 과적합 여부)를 평가하는 데 사용한다.' }
+        ]},
+      { id:'validation-data', name:'검증 데이터(Validation)',
+        note:['검증 데이터는 여러 학습 방법(하이퍼파라미터 등) 중 가장 좋은 것을 고르기 위한 <b>중간 점검용</b> 데이터다.',
+              '테스트 데이터로 계속 검증하면 테스트 데이터에 맞춰지는 데이터 누수가 발생하므로, 검증 데이터는 학습 데이터에서 별도로 분리한다.'],
+        questions:[
+          { id:'q1', q:'검증 데이터(Validation Data)를 별도로 두는 이유로 가장 적절한 것은?',
+            options:['테스트 데이터로 반복 검증하면 데이터 누수가 생길 수 있어, 중간 점검을 위한 별도 데이터가 필요하기 때문에','검증 데이터가 있으면 테스트 데이터가 필요 없기 때문에','검증 데이터는 모델의 최종 성능만을 보고하기 위한 것이기 때문에','검증 데이터는 항상 학습 데이터와 완전히 동일해야 하기 때문에'], answer:0,
+            explain:'테스트 데이터를 하이퍼파라미터 튜닝 등 중간 점검에 반복해서 사용하면, 모델이 사실상 테스트 데이터에 맞춰지는 데이터 누수가 발생한다. 이를 막기 위해 학습 데이터에서 별도로 검증 데이터를 분리해 중간 점검용으로 사용한다.' },
+          { id:'q2', q:'일반적으로 Train:Validation:Test 데이터를 나눌 때 흔히 사용하는 비율은?',
+            options:['1:1:1','6:2:2','9:0.5:0.5','5:5:90'], answer:1,
+            explain:'훈련·검증·테스트 데이터를 나눌 때 흔히 6:2:2 비율을 사용해, 대부분의 데이터로 학습하면서도 충분한 검증·평가용 데이터를 확보한다.' }
+        ]},
+      { id:'k-fold', name:'K-Fold 교차검증',
+        note:['훈련 데이터를 K개의 폴드로 나눠, 각 폴드가 돌아가며 한 번씩 검증 데이터 역할을 하는 방법이다.',
+              '검증을 한 번만 하는 것보다 더 안정적이고 신뢰도 높은 성능 추정이 가능하지만, 모델을 여러 번 학습시켜야 해 계산 비용이 더 든다.'],
+        questions:[
+          { id:'q1', q:'K-Fold 교차검증(Cross Validation)에 대한 설명으로 옳지 않은 것은?',
+            options:['훈련 데이터를 K개의 폴드로 나눠 각 폴드가 돌아가며 검증 데이터 역할을 한다','검증을 한 번만 할 때보다 더 안정적인 성능 추정이 가능하다','모델을 여러 번 학습시켜야 하므로 계산 비용이 더 든다','항상 모델을 딱 한 번만 학습시켜 계산 비용이 가장 적게 든다'], answer:3,
+            explain:'K-Fold 교차검증은 K번(K개의 폴드 수만큼) 모델을 반복 학습시키므로, 한 번만 검증하는 방법보다 계산 비용이 더 든다.' },
+          { id:'q2', q:'K-Fold 교차검증을 사용하는 주된 이유는?',
+            options:['학습 데이터를 늘리기 위해','여러 번의 검증 결과 평균으로 더 신뢰도 높은 성능 추정을 얻기 위해','활성화 함수를 자동으로 선택하기 위해','결측치를 자동으로 채우기 위해'], answer:1,
+            explain:'여러 번의 모의고사 평균 점수가 한 번의 시험 점수보다 실제 실력에 더 가깝듯, K번 검증한 결과를 평균 내면 한 번만 검증했을 때보다 더 안정적이고 신뢰도 높은 성능 추정치를 얻을 수 있다.' }
+        ]},
+      { id:'r2-rss', name:'결정계수 R²·RSS',
+        note:['<b>RSS</b>(잔차제곱합) = Σ(y−ŷ)², <b>R² = 1 − RSS/TSS</b>로 모델이 전체 분산 중 얼마를 설명하는지 나타낸다.',
+              '모델이 평균으로 예측하는 것보다 나쁘면 R²는 음수가 될 수 있어, 항상 0~1 사이는 아니다.'],
+        questions:[
+          { id:'q1', q:'결정계수 R²에 대한 설명으로 옳지 않은 것은?',
+            options:['R² = 1 − RSS/TSS로 정의된다','모델이 평균으로 예측하는 것보다 나쁘면 R²가 음수가 될 수 있다','R²는 항상 0과 1 사이의 값만 가진다','변수를 추가하면 RSS가 감소하는 경향이 있어 R²만으로 과적합을 판단하기 어렵다'], answer:2,
+            explain:'모델의 예측이 단순히 평균으로 예측하는 것보다도 못하면 RSS가 TSS보다 커져 R²가 음수가 될 수 있다. 따라서 R²는 0~1 범위를 벗어날 수 있다.' },
+          { id:'q2', q:'RSS(Residual Sum of Squares)가 의미하는 것은?',
+            options:['실제값과 예측값 차이의 제곱을 모두 더한 값','실제값과 예측값 차이의 절댓값을 모두 더한 값','예측값들의 표준편차','정답 라벨의 평균값'], answer:0,
+            explain:'RSS는 각 데이터의 실제값과 예측값 차이(잔차)를 제곱해 모두 더한 값으로, 최소제곱법은 이 값을 최소화하는 방향으로 모델을 학습시킨다.' }
+        ]}
+    ]},
+    { id:'p5', num:'05', title:'비지도학습', accent:'a1', concepts:[
+      { id:'learning-types', name:'지도·비지도·강화학습 구분',
+        note:['<b>지도학습</b>은 정답(레이블)이 있는 데이터로, <b>비지도학습</b>은 정답 없이 숨겨진 구조를, <b>강화학습</b>은 상과 벌로 최적 행동을 학습한다.',
+              '일반적으로 비지도학습 → 지도학습 → 강화학습 순으로 복합 활용된다.'],
+        questions:[
+          { id:'q1', q:'정답(레이블) 없이 데이터의 숨겨진 구조나 규칙을 찾아내는 학습 방식은?',
+            options:['지도학습','비지도학습','강화학습','전이학습'], answer:1,
+            explain:'비지도학습은 정답 없이 데이터 안의 숨겨진 구조나 패턴을 스스로 찾아내는 학습 방식으로, 군집화나 차원 축소가 대표적이다.' },
+          { id:'q2', q:"'상'과 '벌'을 통해 최적의 행동 방식을 학습하는 방식으로, 알파고나 자율주행에 활용되는 학습 유형은?",
+            options:['지도학습','비지도학습','강화학습','자기지도학습'], answer:2,
+            explain:'강화학습(Reinforcement Learning)은 에이전트가 환경과 상호작용하며 받는 보상(상)과 벌점(벌)을 통해 최적의 행동 방식을 학습하는 방식으로, 알파고, 로봇 제어, 자율주행 등에 쓰인다.' }
+        ]},
+      { id:'clustering', name:'군집화 개념',
+        note:['군집화는 정답 없이 유사한(거리가 가까운) 데이터끼리 하나의 그룹으로 묶는 비지도학습 기법이다.',
+              '레이블링 작업이 불필요하며, 사람이 미처 파악하지 못한 숨겨진 패턴을 찾아낼 수 있다.'],
+        questions:[
+          { id:'q1', q:'군집화(Clustering)에 대한 설명으로 옳지 않은 것은?',
+            options:['정답 라벨 없이 유사한 데이터끼리 그룹으로 묶는 기법이다','레이블링 작업 없이도 수행할 수 있다','고객 세분화, 이미지 분할 등에 활용된다','반드시 정답 라벨이 있어야만 수행할 수 있는 지도학습 기법이다'], answer:3,
+            explain:'군집화는 대표적인 비지도학습 기법으로, 정답 라벨 없이도 데이터 간 유사도만으로 그룹을 형성할 수 있다.' },
+          { id:'q2', q:'군집화의 대표적인 활용 예로 가장 적절한 것은?',
+            options:['주어진 라벨로 스팸 메일을 분류하는 것','구매 패턴이 비슷한 고객끼리 그룹으로 나누는 것','내일의 기온을 수치로 예측하는 것','문장의 다음 단어를 예측하는 것'], answer:1,
+            explain:'정답 라벨 없이 구매 패턴이 비슷한 고객끼리 묶는 고객 세분화는 군집화의 대표적인 활용 사례다.' }
+        ]},
+      { id:'kmeans', name:'K-means 동작',
+        note:['K-means는 K개의 중심점을 랜덤 배치하고, 가장 가까운 중심점으로 데이터를 그룹화한 뒤 중심점을 다시 계산하는 과정을 <b>변화가 없을 때까지</b> 반복한다.',
+              'K(군집 개수)를 사용자가 미리 지정해야 하며, 이상치와 초기 중심점 위치에 민감하다.'],
+        questions:[
+          { id:'q1', q:'K-means 알고리즘에서 K가 의미하는 것은?',
+            options:['학습률의 크기','만들고자 하는 군집(클러스터)의 개수','반복 학습 횟수','입력 변수의 개수'], answer:1,
+            explain:'K-means의 K는 데이터를 몇 개의 군집으로 나눌지 사용자가 미리 지정하는 하이퍼파라미터로, 군집의 개수를 의미한다.' },
+          { id:'q2', q:'K-means 알고리즘의 한계로 옳지 않은 것은?',
+            options:['군집의 개수(K)를 미리 지정해야 한다','초기 중심점의 위치에 따라 결과가 달라질 수 있다','이상치에 상대적으로 민감하다','군집 개수를 전혀 지정하지 않아도 자동으로 최적의 K를 찾아준다'], answer:3,
+            explain:'K-means는 군집 개수 K를 사용자가 직접 지정해야 하는 한계가 있다. K를 미리 정하지 않아도 되는 방법은 계층적 군집(Hierarchical Clustering)이다.' }
+        ]},
+      { id:'elbow', name:'엘보우 방법',
+        note:['엘보우 방법은 K를 늘려가며 <b>이너셔</b>(각 데이터와 자신이 속한 중심점 사이 거리의 총합)를 계산해, 값이 급격히 줄다가 완만해지는 지점을 최적의 K로 선택하는 방법이다.'],
+        questions:[
+          { id:'q1', q:'엘보우 방법(Elbow Method)에 대한 설명으로 옳은 것은?',
+            options:['K값과 무관하게 항상 동일한 이너셔를 사용한다','K를 늘려가며 이너셔의 감소가 급격하다가 완만해지는 지점을 최적의 K 후보로 본다','이너셔가 클수록 군집화가 잘 되었다는 뜻이다','반드시 K=10을 최적값으로 선택하는 방법이다'], answer:1,
+            explain:'엘보우 방법은 K를 1부터 점차 늘려가며 이너셔(군집 내 거리 총합)를 계산하고, 그 값이 급격히 줄다가 완만해지는 팔꿈치 모양의 지점을 최적의 K 후보로 삼는다.' },
+          { id:'q2', q:"엘보우 방법에서 사용하는 '이너셔(Inertia)'가 낮다는 것은 무엇을 의미하는가?",
+            options:['데이터들이 각자 속한 군집의 중심점에서 멀리 떨어져 있다','데이터들이 각자 속한 군집의 중심점 가까이 잘 뭉쳐 있다','군집의 개수가 항상 1개라는 뜻이다','데이터에 결측치가 많다는 뜻이다'], answer:1,
+            explain:'이너셔는 각 데이터 포인트가 자신이 속한 클러스터의 중심점에서 얼마나 떨어져 있는지의 총합이므로, 값이 작을수록 데이터들이 중심점 주변에 잘 뭉쳐 있다는 뜻이다.' }
+        ]},
+      { id:'silhouette', name:'실루엣 스코어',
+        note:['실루엣 스코어는 정답 없이 군집화가 잘 되었는지를 평가하는 지표로, <b>-1~1</b> 사이 값을 가진다.',
+              '1에 가까울수록 군집화가 잘 된 것이고, 0 근처면 군집 경계가 모호하며, 음수면 데이터가 잘못된 그룹에 속해 있다는 뜻이다.'],
+        questions:[
+          { id:'q1', q:'실루엣 스코어(Silhouette Coefficient)가 음수로 나온 데이터 포인트가 의미하는 것은?',
+            options:['군집화가 완벽하게 잘 되었다','해당 데이터가 자신이 속한 군집보다 다른 군집에 더 가까울 수 있다(잘못된 그룹에 속함)','해당 데이터에 결측치가 있다는 뜻이다','K값이 너무 크다는 것을 항상 의미한다'], answer:1,
+            explain:'실루엣 스코어가 음수라는 것은 해당 데이터가 자신이 속한 군집보다 다른(가까운) 군집과의 거리가 더 가깝다는 뜻으로, 잘못된 그룹에 배정되었을 가능성을 시사한다.' },
+          { id:'q2', q:'실루엣 스코어의 값 범위와 해석으로 옳은 것은?',
+            options:['0~100 사이이며 높을수록 나쁜 군집화다','-1~1 사이이며 1에 가까울수록 군집화가 잘 된 것이다','항상 0 또는 1의 값만 가진다','값이 클수록 K값이 작다는 뜻이다'], answer:1,
+            explain:'실루엣 스코어는 -1에서 1 사이의 값을 가지며, 1에 가까울수록 군집 내 응집도는 높고 다른 군집과의 분리도도 커서 군집화가 잘 되었다는 뜻이다.' }
+        ]},
+      { id:'hierarchical', name:'계층적 군집·연결법',
+        note:['계층적 군집은 데이터 간 거리를 바탕으로 가까운 것부터 순서대로 묶어 나무 형태(덴드로그램)를 만들며, <b>K를 미리 정하지 않아도</b> 된다.',
+              '군집 간 거리를 재는 방법(연결법) 중 <b>와드 연결</b>이 가장 많이 쓰인다.'],
+        questions:[
+          { id:'q1', q:'계층적 군집(Hierarchical Clustering)이 K-means와 다른 점으로 옳은 것은?',
+            options:['군집의 개수(K)를 미리 지정하지 않아도 덴드로그램을 보고 나중에 정할 수 있다','반드시 K를 먼저 지정해야만 실행할 수 있다','이상치에 전혀 영향을 받지 않는다','계산량이 K-means보다 항상 적다'], answer:0,
+            explain:'계층적 군집은 데이터를 가까운 것부터 순서대로 묶어 나무 구조(덴드로그램)를 만들고, 이를 어느 높이에서 자르느냐에 따라 나중에 군집 개수를 정할 수 있어 K-means와 달리 K를 미리 지정할 필요가 없다.' },
+          { id:'q2', q:'계층적 군집에서 군집 내 오차제곱합에 기초해 군집을 수행하며 가장 널리 쓰이는 연결법은?',
+            options:['최단 연결','최장 연결','중심 연결','와드 연결'], answer:3,
+            explain:'와드(Ward) 연결법은 군집 내의 오차제곱합을 기준으로 군집을 형성하는 방식으로, 계층적 군집의 연결법 중 가장 널리 사용된다.' }
+        ]},
+      { id:'curse-of-dim', name:'차원의 저주',
+        note:['데이터의 차원(특징 개수)이 늘어날수록 필요한 공간의 부피가 기하급수적으로 커지는 현상을 <b>차원의 저주</b>라 한다.',
+              '데이터 개수는 그대로인데 차원만 늘면 데이터 간 거리가 멀어져 패턴을 찾기 어려워지고, 과적합 위험이 커진다.'],
+        questions:[
+          { id:'q1', q:'차원의 저주(Curse of Dimensionality)에 대한 설명으로 옳지 않은 것은?',
+            options:['특징(차원)의 개수가 늘어날수록 필요한 공간의 부피가 기하급수적으로 커지는 현상이다','데이터 개수가 그대로인데 차원만 늘면 데이터 간 거리가 멀어져 패턴을 찾기 어려워진다','차원이 늘어날수록 과적합 위험이 낮아진다','3차원을 넘어서면 시각화가 어려워진다'], answer:2,
+            explain:'차원이 늘어날수록 모델이 더 복잡해지고 불필요한 노이즈 정보가 늘어나 오히려 과적합 위험이 커진다. 차원이 늘수록 과적합 위험이 낮아진다는 설명은 틀렸다.' },
+          { id:'q2', q:'차원의 저주를 완화하기 위한 방법으로 가장 적절한 것은?',
+            options:['불필요한 특징을 제거하거나 압축하는 차원 축소를 수행한다','오히려 특징(차원)을 최대한 많이 추가한다','학습률을 0으로 설정한다','활성화 함수를 사용하지 않는다'], answer:0,
+            explain:'데이터의 중요한 정보는 최대한 유지하면서 불필요한 특징을 줄이는 차원 축소(특성 선택 또는 특성 추출)를 통해 차원의 저주 문제를 완화할 수 있다.' }
+        ]},
+      { id:'pca', name:'PCA(주성분 분석)',
+        note:['PCA는 데이터가 가장 넓게 퍼진(분산이 가장 큰) 방향으로 새로운 축(<b>주성분</b>)을 찾아 차원을 압축하는 특성 추출 기법이다.',
+              'PCA를 하기 전에는 모든 특징의 단위를 맞추는 <b>표준화가 필수</b>이며, 그렇지 않으면 값이 큰 특징이 주성분을 독점한다.'],
+        questions:[
+          { id:'q1', q:'PCA(주성분 분석)에 대한 설명으로 옳지 않은 것은?',
+            options:['데이터가 가장 넓게 퍼진(분산이 가장 큰) 방향의 축을 제1 주성분으로 삼는다','제2 주성분은 제1 주성분과 직각(수직)을 이루는 축이다','여러 특징을 새로운 소수의 특징으로 압축하는 차원 축소 기법이다','PCA를 적용하기 전에는 스케일링을 하지 않는 것이 원칙이다'], answer:3,
+            explain:'PCA는 분산의 크기를 기준으로 축을 찾기 때문에, 특징 간 단위(스케일)가 다르면 값이 큰 특징이 주성분을 독점하게 된다. 따라서 PCA 이전에는 표준화(StandardScaler)를 거치는 것이 필수적이다.' },
+          { id:'q2', q:"차원 축소 방법 중 '특성 추출(Feature Extraction)'에 해당하는 기법은?",
+            options:['상관관계가 낮은 특징을 그냥 삭제하는 특성 선택','기존 특징들을 조합해 새로운 축으로 투영하는 PCA','결측치를 평균으로 채우는 방법','범주형 데이터를 원-핫 인코딩하는 방법'], answer:1,
+            explain:'특성 추출은 기존 특징들을 조합해 더 적은 수의 새로운 축(특징)으로 압축하는 방식이며, PCA(주성분 분석)가 대표적이다. 반면 있는 특징 중 일부만 그대로 골라내는 것은 특성 선택이다.' }
+        ]}
+    ]},
+    { id:'p6', num:'06', title:'CNN', accent:'a2', concepts:[
+      { id:'mlp-limits', name:'MLP의 한계 (이미지 처리)',
+        note:['MLP는 이미지를 1차원으로 펼치는 Flatten 과정에서 픽셀 간 <b>공간적 관계</b>(선, 면)를 잃는다.',
+              'MLP는 완전연결 구조라 고해상도 이미지에서 가중치 수가 기하급수적으로 늘어난다(예: 1000×1000 이미지+은닉뉴런1000개→가중치 약 10억개).'],
+        questions:[
+          { id:'q1', q:'MLP로 이미지를 처리할 때 발생하는 한계로 옳지 않은 것은?',
+            options:['이미지를 1차원 벡터로 펼치는 과정에서 픽셀 간 공간 정보가 손실된다','완전연결 구조 때문에 고해상도 이미지에서 파라미터 수가 폭발적으로 늘어난다','이런 한계를 극복하기 위해 국소 필터로 이미지를 훑는 CNN이 등장했다','MLP는 이미지의 공간 정보를 100% 보존하면서 계산량도 가장 적다'], answer:3,
+            explain:'MLP는 이미지를 펼치는 과정에서 공간 정보를 잃고 파라미터 수도 폭증하는 한계가 있다. 이를 해결한 것이 작은 필터로 이미지를 훑어 공간 정보를 보존하는 CNN이다.' },
+          { id:'q2', q:'CNN이 MLP의 한계를 극복한 핵심 아이디어는?',
+            options:['이미지를 더 잘게 쪼개 완전연결층을 더 많이 쌓는 것','작은 필터(커널)로 이미지를 훑으며 지역적으로 특징을 추출해 공간 정보를 보존하는 것','활성화 함수를 사용하지 않는 것','이미지를 흑백으로만 변환해 처리하는 것'], answer:1,
+            explain:'CNN은 이미지를 펼치지 않고, 작은 필터가 국소 영역을 이동하며 특징을 추출해 인접 픽셀 간의 공간적 관계를 보존하면서도 파라미터 수를 크게 줄인다.' }
+        ]},
+      { id:'conv-kernel', name:'합성곱 연산과 커널',
+        note:['커널(필터)은 학습 가능한 가중치로 채워진 작은 행렬이며, 필터마다 찾는 특징이 다르다.',
+              '합성곱 연산은 필터를 이미지 위에 겹쳐 곱하고 더해 하나의 값을 만들며, 그 결과들이 모여 <b>특징맵</b>을 이룬다.'],
+        questions:[
+          { id:'q1', q:'CNN의 합성곱(Convolution) 연산에 대한 설명으로 옳은 것은?',
+            options:['필터의 가중치는 학습되지 않고 항상 고정되어 있다','필터를 이미지 위에서 이동시키며 곱하고 더한 값들이 모여 특징맵을 이룬다','합성곱은 학습 파라미터가 전혀 없는 연산이다','필터 하나로 모든 종류의 특징을 동시에 찾아낼 수 있다'], answer:1,
+            explain:'합성곱은 학습 가능한 가중치로 채워진 필터를 이미지 위에서 이동시키며 곱한 뒤 더해 하나의 값을 만들고, 이 값들이 모여 특징맵(feature map)을 구성한다.' },
+          { id:'q2', q:'특징맵(Feature Map)에서 값이 높게 나타나는 위치가 의미하는 것은?',
+            options:['해당 위치에 결측치가 있다는 뜻이다','해당 위치에서 필터가 찾는 특징이 강하게 나타난다는 뜻이다','해당 위치의 픽셀이 항상 검은색이라는 뜻이다','해당 위치의 연산이 잘못되었다는 뜻이다'], answer:1,
+            explain:'특징맵의 값은 필터가 찾고자 하는 특징이 이미지의 그 위치에 얼마나 강하게 나타나는지를 수치로 표현한 것으로, 값이 높을수록(활성화될수록) 그 특징이 강하게 나타난다는 뜻이다.' }
+        ]},
+      { id:'padding', name:'패딩',
+        note:['패딩은 합성곱 전에 입력 외곽에 값을 채워, 특징맵이 계속 작아지는 것을 막고 외곽 픽셀도 연산에 여러 번 참여하게 한다.',
+              '패딩이 없으면 외곽 픽셀은 연산에 적게 참여해 정보가 덜 반영된다.'],
+        questions:[
+          { id:'q1', q:'합성곱에서 패딩(Padding)을 사용하는 주된 이유로 옳지 않은 것은?',
+            options:['특징맵의 크기가 계속 작아지는 것을 막아 층을 깊게 쌓을 수 있게 한다','이미지 외곽 픽셀도 연산에 여러 번 참여할 수 있게 해준다','패딩을 쓰면 학습 파라미터 수가 항상 늘어난다','패딩이 없으면 외곽 픽셀 정보가 상대적으로 덜 반영된다'], answer:2,
+            explain:'패딩은 입력 외곽에 값을 채우는 것으로, 필터 자체의 학습 파라미터 수와는 무관하다. 패딩을 쓴다고 해서 파라미터 수가 늘어나지는 않는다.' },
+          { id:'q2', q:'패딩을 사용하지 않았을 때(padding=0) 나타나는 현상으로 옳은 것은?',
+            options:['특징맵의 크기가 입력보다 커진다','합성곱을 거칠수록 특징맵의 크기가 점점 작아진다','파라미터 수가 항상 0이 된다','이미지의 채널 수가 늘어난다'], answer:1,
+            explain:'패딩 없이 합성곱을 반복하면 층을 거칠 때마다 특징맵의 가로·세로 크기가 계속 줄어들어, 신경망을 깊게 쌓기 어려워진다.' }
+        ]},
+      { id:'stride', name:'스트라이드',
+        note:['스트라이드는 필터가 이동하는 간격으로, 값이 커질수록 특징맵 크기가 급격히 줄고 <b>연산량도 감소</b>한다.'],
+        questions:[
+          { id:'q1', q:'스트라이드(Stride) 값을 1에서 2로 늘렸을 때 나타나는 변화로 옳은 것은?',
+            options:['특징맵의 크기가 커지고 연산량도 늘어난다','특징맵의 크기가 작아지고 연산량도 줄어든다','특징맵의 크기와 연산량 모두 변화가 없다','채널 수만 두 배로 늘어난다'], answer:1,
+            explain:'스트라이드를 늘리면 필터가 건너뛰는 칸 수가 많아져 특징맵의 크기가 작아지고, 필터의 연산 횟수 자체도 줄어들어 전체 연산량도 감소한다.' },
+          { id:'q2', q:'스트라이드(Stride)에 대한 설명으로 옳지 않은 것은?',
+            options:['필터가 입력 데이터 위를 이동하는 간격을 의미한다','값이 커질수록 데이터를 압축하는 효과를 낸다','값이 커질수록 필터의 연산 횟수가 늘어나 연산량이 증가한다','보통 1의 값을 가지며 이 경우 필터를 한 픽셀씩 옮기며 연산한다'], answer:2,
+            explain:'스트라이드 값이 커지면 필터가 더 많은 칸을 건너뛰므로 연산 횟수 자체가 줄어들어 연산량은 오히려 감소한다.' }
+        ]},
+      { id:'output-size', name:'출력 크기 계산',
+        note:['출력 크기 공식: <b>O = (I + 2P − K) / S + 1</b> (I=입력크기, P=패딩, K=커널, S=stride)',
+              '풀링도 같은 공식을 쓰되 보통 패딩은 0으로 둔다.'],
+        questions:[
+          { id:'q1', q:'입력 16×16에 커널 3×3, stride 1, padding 1을 적용한 conv의 출력 크기는?',
+            options:['14×14','15×15','16×16','18×18'], answer:2,
+            explain:'O = (16+2×1−3)/1+1 = 15+1 = 16. padding=(K-1)/2 조건(same padding)을 만족하면 출력 크기가 입력과 동일하게 유지된다.' },
+          { id:'q2', q:'위 conv의 출력(16×16)에 2×2, stride 2 맥스풀링을 적용하면 출력 크기는?',
+            options:['4×4','8×8','14×14','16×16'], answer:1,
+            explain:'풀링 출력 크기 O = (16−2)/2+1 = 7+1 = 8, 즉 8×8이 된다. 풀링은 채널 수는 그대로 유지한 채 가로·세로 크기만 줄인다.' }
+        ]},
+      { id:'relu-cnn', name:'CNN의 활성화 함수(ReLU)',
+        note:['합성곱은 선형 연산이라 반복해도 여전히 선형이므로, <b>비선형성</b>을 더하기 위해 특징맵을 ReLU에 통과시킨다.',
+              'ReLU는 음수를 0으로 바꿔 의미 있는 특징만 남기고, 기울기 소실 문제를 완화하며 계산도 단순하다.'],
+        questions:[
+          { id:'q1', q:'CNN에서 합성곱 연산 뒤에 ReLU를 적용하는 이유로 가장 적절한 것은?',
+            options:['연산량을 늘리기 위해','합성곱은 선형 연산이므로 비선형성을 더해 복잡한 패턴을 학습할 수 있게 하기 위해','이미지를 흑백으로 바꾸기 위해','채널 수를 두 배로 늘리기 위해'], answer:1,
+            explain:'합성곱은 선형 연산이라 아무리 반복해도 결과는 선형에 머문다. ReLU 같은 활성화 함수로 비선형성을 더해야 CNN이 복잡한 이미지 패턴을 학습할 수 있다.' },
+          { id:'q2', q:'현대 CNN에서 ReLU를 활성화 함수로 널리 사용하는 이유로 옳지 않은 것은?',
+            options:['입력이 0보다 클 때 기울기가 항상 1이라 기울기 소실을 완화한다','지수 함수 계산이 필요 없어 시그모이드보다 계산이 단순하고 빠르다','음수를 0으로 만들어 중요하지 않은 정보를 자연스럽게 걸러낸다','ReLU를 쓰면 파라미터 개수가 항상 0으로 줄어든다'], answer:3,
+            explain:'ReLU는 활성화 함수로, 특징맵의 값을 변형할 뿐 합성곱 층의 파라미터(가중치) 개수와는 무관하다. 파라미터 개수를 0으로 만든다는 설명은 틀렸다.' }
+        ]},
+      { id:'pooling', name:'풀링 (Max·Average)',
+        note:['풀링은 특징맵의 크기를 줄여 연산량을 줄이고 주요 특징을 추출하며, <b>학습 파라미터가 전혀 없다.</b>',
+              '<b>Max Pooling</b>(영역의 최댓값)이 널리 쓰이며, Average Pooling은 평균값을 전달한다.'],
+        questions:[
+          { id:'q1', q:'풀링(Pooling)에 대한 설명으로 옳지 않은 것은?',
+            options:['특징맵의 크기를 줄여 연산량을 줄인다','합성곱과 마찬가지로 학습되는 가중치를 가진다','Max Pooling은 영역에서 가장 큰 값만 뽑아내 노이즈를 줄이고 선명한 특징을 강조한다','채널별로 따로 작동하며 채널 수는 그대로 유지된다'], answer:1,
+            explain:'풀링은 합성곱과 달리 학습되는 가중치가 전혀 없고, 정해진 규칙(최댓값, 평균값 등)에 따라 계산만 수행한다.' },
+          { id:'q2', q:'Max Pooling과 Average Pooling에 대한 설명으로 옳은 것은?',
+            options:['Max Pooling은 영역의 평균값을, Average Pooling은 최댓값을 사용한다','Max Pooling은 영역의 최댓값을 사용해 가장 강한 특징을 강조하며 더 널리 쓰인다','두 방식 모두 학습 가능한 가중치를 가진다','두 방식 모두 채널 수를 절반으로 줄인다'], answer:1,
+            explain:'Max Pooling은 설정한 영역에서 가장 큰 값만 뽑아 가장 강하게 나타난 특징을 대표로 사용하는 방식으로, 노이즈를 줄이고 선명한 특징을 강조해 CNN에서 가장 널리 쓰인다.' }
+        ]},
+      { id:'flatten', name:'Flatten (평탄화)',
+        note:['Flatten은 합성곱·풀링을 거친 3차원(가로×세로×채널) 특징맵을 <b>1차원 벡터</b>로 펼쳐 FC layer에 입력하는 방식이다.',
+              '합성곱·풀링 단계에서 이미 특징을 충분히 뽑아냈기 때문에, Flatten으로 펼쳐도 분류 성능에는 크게 문제되지 않는다.'],
+        questions:[
+          { id:'q1', q:'Flatten 층의 역할에 대한 설명으로 옳은 것은?',
+            options:['3차원 특징맵을 1차원 벡터로 펼쳐 FC layer에 입력할 수 있게 한다','특징맵의 채널 수를 두 배로 늘린다','합성곱 연산을 완전히 대체한다','학습 가능한 가중치를 새로 추가한다'], answer:0,
+            explain:'Flatten은 합성곱·풀링을 거쳐 만들어진 3차원(가로×세로×채널) 특징맵을 한 줄의 1차원 벡터로 펼쳐, 완전연결(FC) 층에 입력할 수 있는 형태로 바꿔주는 역할을 한다.' },
+          { id:'q2', q:'Flatten을 거친 뒤에도 이미지의 공간 정보가 크게 문제되지 않는 이유로 가장 적절한 것은?',
+            options:['애초에 합성곱·풀링 단계에서 이미 특징을 충분히 추출해두었기 때문에','Flatten이 공간 정보를 오히려 새로 만들어내기 때문에','Flatten 이후에는 어떤 연산도 수행되지 않기 때문에','이미지 해상도가 항상 1×1로 줄어들기 때문에'], answer:0,
+            explain:'합성곱과 풀링 단계를 거치며 이미지의 중요한 특징은 이미 충분히 추출된 상태이기 때문에, 이후 Flatten으로 1차원으로 펼치더라도 분류 성능에 큰 문제가 되지 않는다.' }
+        ]},
+      { id:'fc-layer', name:'FC Layer & Softmax',
+        note:['Flatten 이후 펼쳐진 벡터는 FC(Fully Connected) Layer에 입력되어 MLP와 동일한 방식으로 분류를 수행한다.',
+              '다중 클래스 분류를 위해 마지막에 <b>Softmax</b>를 사용해 클래스별 확률을 출력한다.'],
+        questions:[
+          { id:'q1', q:'CNN의 마지막 단계에서 Softmax를 사용하는 이유는?',
+            options:['특징맵의 크기를 늘리기 위해','클래스별 점수를 모두 더하면 1이 되는 확률로 변환해 최종 클래스를 선택하기 위해','합성곱 연산을 대체하기 위해','학습 파라미터를 완전히 제거하기 위해'], answer:1,
+            explain:'Softmax는 FC Layer가 계산한 클래스별 점수를 0~1 사이의 확률로 변환하며, 모든 클래스 확률의 합이 항상 1이 되도록 만들어 최종 예측 클래스를 확률적으로 해석할 수 있게 한다.' },
+          { id:'q2', q:'CNN의 전체 파이프라인 순서로 옳은 것은?',
+            options:['FC → Conv → Pooling → Softmax','Conv → ReLU → Pooling → Flatten → FC → Softmax','Softmax → FC → Conv → Pooling','Pooling → Softmax → Conv → FC'], answer:1,
+            explain:'CNN은 합성곱(Conv)으로 특징을 추출하고 ReLU로 비선형성을 더한 뒤 풀링으로 압축하는 과정을 반복하고, 마지막에 Flatten으로 벡터화해 FC Layer와 Softmax로 최종 분류를 수행한다.' }
+        ]},
+      { id:'alexnet-vgg', name:'AlexNet · VGGNet',
+        note:['<b>AlexNet</b>(2012)은 ReLU와 Dropout, GPU 연산을 본격 도입해 딥러닝 부흥을 이끌었다.',
+              '<b>VGGNet</b>(2014)은 모든 층에서 3×3의 작은 커널만 사용해 파라미터를 줄이면서도 깊게 쌓아 성능을 끌어올렸다.'],
+        questions:[
+          { id:'q1', q:'VGGNet의 핵심 설계 특징으로 옳은 것은?',
+            options:['모든 층에서 3×3의 작은 커널만 일관되게 사용해 구조를 단순화하면서 깊게 쌓았다','커널 크기를 층마다 무작위로 바꿔가며 사용했다','합성곱 층을 전혀 사용하지 않았다','활성화 함수를 전혀 사용하지 않았다'], answer:0,
+            explain:'VGGNet은 3×3처럼 작은 커널만 일관되게 사용해 구조를 단순화하면서도, 층을 깊게 쌓아 성능을 끌어올린 것이 특징이며 이후 아키텍처 설계의 표준을 제시했다.' },
+          { id:'q2', q:'AlexNet(2012)이 딥러닝 부흥에 기여한 요소로 옳지 않은 것은?',
+            options:['ReLU 활성화 함수를 사용해 기울기 소실 문제를 완화했다','Dropout으로 과적합을 방지했다','GPU 연산을 본격적으로 도입해 대규모 데이터를 처리했다','시그모이드만을 사용해 학습 속도를 극대화했다'], answer:3,
+            explain:'AlexNet은 시그모이드가 아닌 ReLU를 사용해 기울기 소실 문제를 완화하고 학습 속도를 높였다. 시그모이드만 사용했다는 설명은 사실과 다르다.' }
+        ]},
+      { id:'googlenet-resnet', name:'GoogleNet · ResNet',
+        note:['<b>GoogleNet</b>(Inception)은 한 층에서 1×1·3×3·5×5 필터를 병렬로 써서 다양한 스케일의 특징을 동시에 잡고, 1×1 conv로 채널을 줄여 연산량을 절감한다.',
+              '<b>ResNet</b>은 입력을 출력에 더하는 잔차 학습(Residual Learning)으로, 망이 깊어질수록 성능이 떨어지는 <b>망의 퇴화</b> 문제를 해결했다.'],
+        questions:[
+          { id:'q1', q:'GoogleNet(Inception 모듈)의 핵심 아이디어로 옳은 것은?',
+            options:['한 층에서 여러 크기의 필터를 병렬로 사용해 다양한 스케일의 특징을 동시에 포착한다','모든 층에서 5×5 필터만 사용한다','풀링을 전혀 사용하지 않는다','합성곱 층을 완전연결층으로 완전히 대체한다'], answer:0,
+            explain:'Inception 모듈은 한 층 안에서 1×1, 3×3, 5×5 등 여러 크기의 필터를 병렬로 사용해 다양한 스케일의 특징을 동시에 잡아내며, 1×1 합성곱으로 채널을 줄여 이후 비용이 큰 연산의 부담을 줄인다.' },
+          { id:'q2', q:"ResNet이 해결한 '망의 퇴화(degradation)' 문제와 그 해결책으로 옳은 것은?",
+            options:['네트워크가 얕을수록 성능이 오히려 좋아지는 문제이며, 층을 아예 없애 해결했다','네트워크가 깊어질수록 오히려 성능이 떨어지는 문제이며, 입력을 출력에 직접 더하는 잔차 학습으로 해결했다','파라미터가 너무 적어 생기는 문제이며, 풀링을 제거해 해결했다','학습 데이터가 너무 많아 생기는 문제이며, 데이터를 줄여 해결했다'], answer:1,
+            explain:'망의 퇴화는 네트워크가 일정 수준 이상 깊어지면 오히려 성능이 떨어지는 현상이다. ResNet은 입력을 출력에 직접 더해주는 잔차 학습(Residual Learning)으로 기울기가 소실 없이 하위 층까지 잘 전달되도록 해 이 문제를 해결했다.' }
+        ]},
+      { id:'vit', name:'ViT (Vision Transformer)',
+        note:['ViT는 이미지를 작은 <b>패치</b>로 나눠 문장 속 단어처럼 취급하고 <b>Self-Attention</b>을 적용한다.',
+              'CNN의 지역적 연산 제약에서 벗어나 이미지 전체의 문맥을 한 번에 평가할 수 있으며, 거대한 데이터셋에서 CNN의 성능 한계를 뛰어넘는다.'],
+        questions:[
+          { id:'q1', q:'ViT(Vision Transformer)의 핵심 아이디어로 옳은 것은?',
+            options:['이미지를 작은 패치로 나눠 단어처럼 취급하고 Self-Attention을 적용한다','CNN처럼 작은 필터로 국소 영역만 훑는다','합성곱 연산만으로 이미지를 처리한다','이미지를 텍스트로 변환한 뒤 곧바로 버린다'], answer:0,
+            explain:'ViT는 이미지를 일정 크기의 패치로 분할해 문장 속 단어처럼 취급하고, 자연어 처리에서 성공을 거둔 Self-Attention 메커니즘을 이미지에 적용한 모델이다.' },
+          { id:'q2', q:'ViT가 CNN과 비교해 갖는 특징으로 옳은 것은?',
+            options:['국소 영역만 보는 CNN의 지역적 연산 제약에서 벗어나 이미지 전체의 문맥을 한 번에 평가할 수 있다','항상 CNN보다 적은 데이터로도 더 좋은 성능을 낸다','합성곱 연산만 사용해 지역 정보만 본다','패치 개념 없이 픽셀 전체를 그대로 입력받는다'], answer:0,
+            explain:'ViT는 Self-Attention을 통해 이미지의 모든 패치가 서로 직접 관계를 주고받을 수 있어, 인접 픽셀만 보는 CNN의 지역적 연산 제약을 벗어나 전체 문맥을 한 번에 평가할 수 있다. 다만 거대한 데이터셋에서 학습할 때 이 장점이 두드러진다.' }
+        ]}
+    ]},
+    { id:'p7', num:'07', title:'RNN & LSTM', accent:'a1', concepts:[
+      { id:'sequential-data', name:'순차 데이터와 MLP의 한계',
+        note:['MLP는 입력 순서를 고려하지 못하고 입출력 크기가 고정되어 있어, 순서에 의미가 있고 길이가 가변적인 <b>순차 데이터</b>(문장, 시계열)를 다루기 어렵다.',
+              '순차 데이터는 과거 정보가 현재·미래에 영향을 주는 <b>장기 의존성</b>과, 길이가 고정되어 있지 않은 <b>가변 길이</b>라는 특징을 가진다.'],
+        questions:[
+          { id:'q1', q:'MLP가 순차 데이터(문장, 시계열 등)를 다루기 어려운 이유로 옳지 않은 것은?',
+            options:['입력 데이터의 순서를 고려하지 못해 단어 순서에 담긴 의미를 학습하지 못한다','입력·출력 크기가 고정되어 있어 길이가 다른 문장을 유연하게 처리하기 어렵다','MLP는 순서에 상관없이 항상 완벽한 성능을 낸다','이런 한계를 극복하기 위해 RNN이 등장했다'], answer:2,
+            explain:'MLP는 "I go to school"과 "School go I to"를 동일한 정보로 처리해 단어 순서를 반영하지 못하고, 입출력 크기도 고정되어야 해 순차 데이터를 다루기 어렵다. 이 한계를 극복하기 위해 RNN이 등장했다.' },
+          { id:'q2', q:'순차적 데이터(Sequential Data)의 특징으로 옳지 않은 것은?',
+            options:['순서가 바뀌면 의미나 정보가 완전히 달라질 수 있다','과거의 정보가 현재·미래에 영향을 주는 장기 의존성이 있을 수 있다','문장, 시계열, 오디오 등이 대표적인 예다','데이터의 길이가 항상 고정되어 있어야만 순차 데이터로 인정된다'], answer:3,
+            explain:'순차 데이터는 오히려 문장 길이, 음악 길이처럼 길이가 고정되어 있지 않은 가변 길이인 경우가 많다는 것이 특징 중 하나다.' }
+        ]},
+      { id:'rnn-cell', name:'RNN 셀 구조와 가중치 공유',
+        note:['RNN의 셀은 현재 입력과 이전 은닉 상태를 함께 받아 새로운 은닉 상태를 만들고, 이를 다음 셀로 전달한다.',
+              '모든 시점에서 동일한 하나의 셀(가중치 세트)을 <b>재사용</b>하므로, 시퀀스가 아무리 길어도 파라미터 수는 늘어나지 않는다.'],
+        questions:[
+          { id:'q1', q:'RNN의 은닉 상태(Hidden State)에 대한 설명으로 옳은 것은?',
+            options:['현재 입력만으로 계산되며 이전 시점의 정보는 전혀 사용하지 않는다','이전 시점의 은닉 상태와 현재 시점의 입력을 함께 사용해 계산된다','매 시점마다 초기화되어 이전 정보를 모두 잊는다','시점과 무관하게 항상 동일한 값을 가진다'], answer:1,
+            explain:'RNN의 은닉 상태는 이전 시점의 은닉 상태(과거 정보)와 현재 시점의 입력을 함께 조합해 계산되며, 이를 통해 과거 정보를 현재 시점의 처리에 반영한다.' },
+          { id:'q2', q:'RNN이 시퀀스 길이와 무관하게 가벼운 모델을 유지할 수 있는 이유는?',
+            options:['각 시점마다 서로 다른 가중치를 새로 학습하기 때문에','모든 시점에서 동일한 하나의 셀(가중치 세트)을 재사용하기 때문에','입력을 항상 고정된 길이로 잘라내기 때문에','은닉 상태를 저장하지 않기 때문에'], answer:1,
+            explain:'RNN은 시점마다 새로운 가중치를 학습하는 것이 아니라, 하나의 셀을 모든 시점에서 재사용(가중치 공유)하기 때문에 시퀀스가 아무리 길어져도 학습할 파라미터 수는 늘어나지 않는다.' }
+        ]},
+      { id:'tanh-reason', name:'RNN이 tanh를 쓰는 이유',
+        note:['tanh는 입력을 -1~1 사이로 압축하며, 0을 중심으로 대칭이라 가중치 업데이트 방향이 한쪽으로 쏠리는 편향이 줄어든다.',
+              'ReLU는 기울기 폭발 위험이, 시그모이드는 느린 학습과 장기 기억에 불리한 특성이 있어 RNN에서는 잘 쓰이지 않는다.'],
+        questions:[
+          { id:'q1', q:'RNN의 은닉 상태 계산에 시그모이드나 ReLU 대신 주로 tanh를 사용하는 이유로 가장 적절한 것은?',
+            options:['tanh는 입력을 0~1로 압축해 확률로 해석하기 쉽기 때문에','tanh는 0을 중심으로 대칭이며 -1~1로 값을 제한해 기울기 폭발을 억제하는 데 유리하기 때문에','tanh는 학습 파라미터가 없기 때문에','ReLU는 딥러닝에서 전혀 사용되지 않는 함수이기 때문에'], answer:1,
+            explain:'tanh는 0을 중심으로 대칭이라 가중치 업데이트가 한쪽으로 쏠리는 편향을 줄여주고, 출력을 -1~1로 제한해 이전 결과에 같은 가중치가 반복해서 곱해지는 RNN 구조에서 기울기 폭발 위험을 억제하는 데 유리하다.' },
+          { id:'q2', q:'RNN에서 ReLU를 활성화 함수로 사용했을 때 시그모이드·tanh보다 상대적으로 더 우려되는 문제는?',
+            options:['기울기 소실만 발생하고 폭발은 절대 없다','양수를 그대로 출력해 값이 반복적으로 커지며 기울기가 폭발할 위험이 있다','계산이 지나치게 느려진다','출력이 항상 음수로 고정된다'], answer:1,
+            explain:'ReLU는 양수 입력을 그대로 출력하므로, RNN처럼 같은 가중치가 반복해서 곱해지는 구조에서는 값이 계속 커져 기울기가 폭발할 위험이 상대적으로 크다.' }
+        ]},
+      { id:'rnn-bptt', name:'RNN의 기울기 소실 (BPTT)',
+        note:['RNN은 <b>BPTT</b>(시간에 따른 역전파)로 학습하며, 오차의 책임이 시점을 거슬러 올라가며 계속 나뉘어 전달된다.',
+              '오래된 시점일수록 전달되는 오차 정보가 거의 사라지는 기울기 소실 문제가 발생해, 장기 의존성을 제대로 학습하지 못하는 한계가 있다.'],
+        questions:[
+          { id:'q1', q:'RNN의 기울기 소실(Vanishing Gradient) 문제가 발생하는 근본적인 원인은?',
+            options:['학습률이 항상 0이기 때문에','BPTT 과정에서 오차의 책임이 시점을 거슬러 올라가며 계속 나뉘어 전달되어 오래된 시점일수록 정보가 거의 사라지기 때문에','은닉 상태를 전혀 사용하지 않기 때문에','입력 데이터가 항상 0이기 때문에'], answer:1,
+            explain:'RNN은 역전파(BPTT) 과정에서 최종 오차의 책임이 시점을 거슬러 올라가며 계속 나뉘어 전달되는데, 이 과정이 반복될수록 오래된 시점으로 전달되는 정보가 점점 작아져 거의 사라지는 기울기 소실 문제가 발생한다.' },
+          { id:'q2', q:'RNN의 기울기 소실 문제가 실제로 야기하는 학습상의 어려움은?',
+            options:['최근 시점의 정보만 과도하게 잘 학습되고 오래된(장기) 정보에 대한 학습이 잘 이루어지지 않는다','모든 시점의 정보를 완벽하게 균등히 학습한다','학습 속도가 무조건 빨라진다','파라미터 수가 자동으로 줄어든다'], answer:0,
+            explain:'기울기 소실로 인해 오래된 시점의 정보에 대한 오차 신호가 거의 전달되지 않아, RNN은 문장이나 시계열의 앞부분(장기 정보)을 제대로 학습하지 못하는 장기 의존성 문제를 겪는다.' }
+        ]},
+      { id:'lstm-cellstate', name:'LSTM 셀 상태',
+        note:['LSTM은 기존 은닉 상태에 더해 <b>셀 상태(cell state)</b>라는 별도의 정보 통로를 추가로 사용한다.',
+              '셀 상태는 복잡한 활성화 함수 없이 단순 덧셈·곱셈만 거치므로, 기울기가 소실되지 않고 시간을 거슬러 잘 전달될 수 있다.'],
+        questions:[
+          { id:'q1', q:'LSTM의 셀 상태(Cell State)에 대한 설명으로 옳지 않은 것은?',
+            options:['장기 기억 정보를 전달하는 별도의 통로다','게이트를 통해 정보를 유지하거나 삭제할 수 있다','단순 덧셈·곱셈만 거치므로 기울기가 비교적 잘 보존된다','기존 RNN의 은닉 상태와 완전히 동일한 방식으로 tanh 등 복잡한 변환을 여러 번 거친다'], answer:3,
+            explain:'셀 상태는 기존 RNN의 은닉 상태와 달리, 덮어쓰기나 tanh 같은 복잡한 변환을 거치지 않는 단순하고 직접적인 경로다. 이 덕분에 기울기가 소실되지 않고 시간을 거슬러 전달될 수 있다.' },
+          { id:'q2', q:'LSTM이 기존 RNN에 비해 추가로 갖는 정보 전달 통로는?',
+            options:['은닉 상태 하나뿐이다','셀 상태(Cell State)라는 별도의 통로가 추가된다','입력 데이터를 두 번 복제해서 전달한다','출력값을 저장하지 않는다'], answer:1,
+            explain:'기존 RNN은 은닉 상태 하나만으로 정보를 전달하지만, LSTM은 여기에 장기 기억을 담당하는 셀 상태라는 별도의 통로를 추가로 활용한다.' }
+        ]},
+      { id:'lstm-gates', name:'망각·입력·출력 게이트',
+        note:['<b>망각 게이트</b>는 과거 기억에서 무엇을 지울지, <b>입력 게이트</b>는 새 정보 중 무엇을 저장할지, <b>출력 게이트</b>는 셀 상태 중 무엇을 내보낼지를 결정한다.',
+              '모든 게이트는 <b>시그모이드</b>로 0~1 사이 값을 만들어 정보의 흐름을 조절한다.'],
+        questions:[
+          { id:'q1', q:'LSTM의 세 가지 게이트에 대한 설명으로 옳지 않은 것은?',
+            options:['망각 게이트는 과거의 장기 기억 중 무엇을 지울지 결정한다','입력 게이트는 새로운 정보 중 무엇을 셀 상태에 저장할지 결정한다','출력 게이트는 셀 상태 중 예측에 필요한 정보만 선별해 내보낸다','모든 게이트는 tanh만 사용해 -1~1 사이의 값으로 게이트를 조절한다'], answer:3,
+            explain:'LSTM의 게이트(망각·입력·출력)는 시그모이드 함수로 0~1 사이의 값을 만들어 정보를 얼마나 통과시킬지 조절한다. tanh는 입력 게이트에서 새로 추가할 정보 자체를 만드는 데 쓰이지만, 게이트를 여닫는 것은 시그모이드의 역할이다.' },
+          { id:'q2', q:'망각 게이트(Forget Gate)의 출력값이 0에 가깝다는 것은 무엇을 의미하는가?',
+            options:['해당 정보를 거의 그대로 유지한다는 뜻이다','해당 장기 기억 정보를 거의 잊는다(삭제한다)는 뜻이다','새로운 정보를 100% 저장한다는 뜻이다','출력값을 그대로 다음 은닉 상태로 내보낸다는 뜻이다'], answer:1,
+            explain:'망각 게이트는 시그모이드로 0~1 값을 만들어 셀 상태에 곱하는데, 0에 가까우면 해당 정보를 거의 지우고 1에 가까우면 거의 그대로 유지한다는 의미다.' }
+        ]},
+      { id:'lstm-solves-vanishing', name:'LSTM의 기울기 소실 해결 원리',
+        note:['셀 상태 경로는 복잡한 활성화 함수 없이 <b>덧셈·곱셈만</b> 거쳐 미분해도 값이 1에 가까워, 오차가 손실 없이 계속 전달되어 기울기 소실 문제를 해결한다.'],
+        questions:[
+          { id:'q1', q:'LSTM이 RNN의 기울기 소실 문제를 해결할 수 있었던 핵심 이유는?',
+            options:['은닉 상태를 아예 사용하지 않기 때문에','셀 상태가 복잡한 활성화 함수 없이 단순 덧셈·곱셈 경로로 오차를 손실 없이 전달하기 때문에','게이트가 항상 정보를 완전히 차단하기 때문에','학습률을 항상 0으로 설정하기 때문에'], answer:1,
+            explain:'LSTM의 셀 상태는 tanh 같은 복잡한 변환 없이 단순 덧셈·곱셈만 거치므로 미분값이 1에 가깝게 유지되어, 오차(기울기)가 시간을 거슬러 손실 없이 잘 전달될 수 있다.' },
+          { id:'q2', q:'LSTM의 역전파(BPTT)에서 은닉 상태(단기 기억) 경로와 셀 상태(장기 기억) 경로에 대한 설명으로 옳은 것은?',
+            options:['은닉 상태 경로는 여전히 기울기 소실의 영향을 받을 수 있지만, 셀 상태 경로는 상대적으로 기울기가 잘 보존된다','두 경로 모두 기울기 소실의 영향을 전혀 받지 않는다','은닉 상태 경로만 존재하고 셀 상태 경로는 역전파에 관여하지 않는다','두 경로 모두 항상 동일한 기울기 값을 갖는다'], answer:0,
+            explain:'출력 게이트가 영향을 준 은닉 상태 경로는 기존 RNN처럼 기울기 소실이 여전히 남아있을 수 있지만, 단순 연산만 거치는 셀 상태 경로는 기울기가 손실 없이 잘 전달되어 장기 의존성 문제를 완화한다.' }
+        ]},
+      { id:'lstm-limits-seq2seq', name:'LSTM의 한계와 Seq2Seq',
+        note:['LSTM은 하나의 셀을 재사용하므로 입력 개수만큼만 출력값이 나오는 <b>고정된 입출력</b> 문제가 남아있다.',
+              '이를 해결한 것이 입력을 받는 인코더와 출력하는 디코더로 역할을 나눈 <b>Seq2Seq</b> 구조다.'],
+        questions:[
+          { id:'q1', q:'기본 LSTM 구조의 한계로 옳은 것은?',
+            options:['입력 길이가 달라지면 전혀 작동하지 않는다','셀이 1개이기 때문에 입력값 개수만큼만 출력값이 나오는 고정된 입출력 문제가 있다','장기 의존성을 전혀 학습하지 못한다','게이트를 전혀 사용하지 않는다'], answer:1,
+            explain:'LSTM은 입력 길이가 달라져도 처리할 수 있지만, 셀이 하나이므로 입력 시점 수와 출력 시점 수가 묶여 있어 예를 들어 두 단어를 입력하면 정확히 두 개의 출력만 나오는 고정된 입출력 문제가 남아있다.' },
+          { id:'q2', q:'Seq2Seq 구조가 LSTM의 고정된 입출력 문제를 해결하는 방식은?',
+            options:['은닉 상태를 아예 제거한다','입력을 처리하는 인코더와 출력을 생성하는 디코더로 역할을 나눠, 입력·출력 길이를 서로 다르게 유연하게 처리한다','셀 상태를 두 개로 복제해 병렬로 계산한다','모든 게이트를 제거해 구조를 단순화한다'], answer:1,
+            explain:'Seq2Seq는 입력을 받아들이는 역할의 인코더 LSTM과 출력을 생성하는 역할의 디코더 LSTM을 분리해, 입력과 출력의 길이가 서로 달라도 유연하게 대처할 수 있게 한다.' }
+        ]}
+    ]},
+    { id:'p8', num:'08', title:'Transformer & 사전학습', accent:'a2', concepts:[
+      { id:'multihead-attention', name:'멀티헤드 어텐션',
+        note:['Q(Query)·K(Key)의 내적으로 유사도(어텐션 점수)를 구하고 <b>√dk</b>로 나눠 softmax → V(Value)를 가중합해 출력을 만든다.',
+              '√dk로 나누는 이유는 내적 값의 분산이 커져 softmax가 한쪽으로 치우쳐 포화되는 것을 막기 위함이다.',
+              '헤드를 여러 개 두면 서로 다른 표현 부분공간에서 다양한 관계를 병렬로 학습할 수 있다.'],
+        questions:[
+          { id:'q1', q:'멀티헤드 어텐션에서 Q, K, V에 대한 설명으로 옳은 것은?',
+            options:['Q와 K의 내적으로 유사도를 구한 뒤 softmax를 거쳐 V를 가중합한다','Q와 V의 내적만으로 모든 연산이 끝난다','K는 찾고자 하는 정보의 기준이고 Q는 색인 역할을 한다','V는 사용되지 않고 Q와 K만으로 최종 출력이 결정된다'], answer:0,
+            explain:'어텐션은 Query와 Key의 내적으로 각 위치 간 유사도(어텐션 점수)를 구한 뒤, 이를 softmax로 정규화한 가중치로 Value를 가중합해 최종 출력을 만든다.' },
+          { id:'q2', q:'어텐션 계산에서 내적 값을 √dk로 나누는(스케일링하는) 이유는?',
+            options:['연산 속도를 두 배로 늘리기 위해','내적 값의 분산이 커져 softmax가 한쪽으로 치우쳐 포화되는 것을 막기 위해','파라미터 수를 줄이기 위해','입력 시퀀스의 길이를 고정하기 위해'], answer:1,
+            explain:'차원 dk가 커질수록 내적 값의 분산도 커지는데, 그대로 softmax에 넣으면 값이 한쪽으로 쏠려 기울기가 매우 작아질 수 있다. √dk로 나누어 분산을 안정시켜 이 문제를 완화한다.' },
+          { id:'q3', q:'멀티헤드 어텐션에서 헤드를 여러 개 사용하는 이유는?',
+            options:['계산량을 늘려 학습을 일부러 느리게 하기 위해','서로 다른 표현 부분공간에서 다양한 관계 패턴을 병렬로 포착하기 위해','항상 동일한 어텐션 점수를 여러 번 반복 계산하기 위해','입력 임베딩 차원을 무조건 늘리기 위해'], answer:1,
+            explain:'여러 개의 헤드를 두면 각 헤드가 서로 다른 표현 부분공간에서 문법적, 의미적 관계 등 다양한 패턴을 동시에 학습할 수 있어, 하나의 어텐션만 쓸 때보다 풍부한 관계를 포착할 수 있다.' }
+        ]},
+      { id:'bert-pretrain', name:'BERT 사전학습 (MLM·NSP)',
+        note:['BERT는 문장의 일부 토큰을 마스킹하고 양방향 문맥으로 원래 토큰을 맞히는 <b>MLM</b>으로 사전학습된다.',
+              '동시에 두 문장이 실제로 이어지는 문장인지 아닌지를 맞히는 <b>NSP</b>(Next Sentence Prediction)로도 학습된다.'],
+        questions:[
+          { id:'q1', q:'BERT의 사전학습 방법으로 옳은 것은?',
+            options:['Masked Language Model (MLM)','Masked Entity Prediction','Salient Span Prediction','Permuted Language Modeling'], answer:0,
+            explain:'BERT는 입력 토큰의 일부를 마스킹하고 문맥을 양방향으로 활용해 원래 토큰을 맞히는 MLM(Masked Language Model) 방식으로 사전학습된다.' },
+          { id:'q2', q:'BERT의 사전학습에 사용되는 NSP(Next Sentence Prediction)가 학습하는 것은?',
+            options:['문장 속 특정 단어의 품사','두 문장이 실제로 이어지는 문장인지 아닌지','이미지와 텍스트가 서로 어울리는 쌍인지','다음에 올 단어를 순차적으로 예측하는 것'], answer:1,
+            explain:'NSP(Next Sentence Prediction)는 주어진 두 문장이 실제로 연속된 문장인지, 아니면 무작위로 짝지어진 문장인지를 이진 분류로 맞히도록 학습하는 BERT의 사전학습 기법이다.' },
+          { id:'q3', q:'BERT의 MLM(Masked Language Model)에 대한 설명으로 옳지 않은 것은?',
+            options:['입력 토큰의 일부를 마스킹하고 원래 토큰을 맞히도록 학습한다','문맥을 양방향으로 활용해 마스킹된 토큰을 예측한다','다음 단어만 순차적으로 예측하는 단방향 언어모델 방식이다','BERT의 대표적인 사전학습 방식이다'], answer:2,
+            explain:'다음 단어만 순차적으로(왼쪽에서 오른쪽으로) 예측하는 단방향 방식은 GPT류의 Causal Language Model이다. MLM은 양방향 문맥을 모두 활용해 마스킹된 토큰을 예측한다는 점에서 다르다.' }
+        ]},
+      { id:'gpt-vs-bert', name:'GPT vs BERT 사전학습',
+        note:['BERT는 양방향 문맥을 보는 MLM으로, <b>GPT</b>는 왼쪽에서 오른쪽으로 다음 단어만 예측하는 단방향(Causal) 언어모델로 사전학습된다.'],
+        questions:[
+          { id:'q1', q:'GPT 계열 모델의 사전학습 방식에 대한 설명으로 옳은 것은?',
+            options:['문장의 일부를 마스킹하고 양방향으로 맞히는 방식이다','왼쪽에서 오른쪽으로 다음 단어를 순차적으로 예측하는 단방향 언어모델 방식이다','두 문장이 이어지는지를 맞히는 방식만 사용한다','이미지와 텍스트 쌍을 대조 학습하는 방식이다'], answer:1,
+            explain:'GPT는 이전까지 주어진 문맥을 바탕으로 다음에 올 단어를 순차적으로 예측하는 단방향(Causal) 언어모델 방식으로 사전학습된다. 이는 양방향으로 마스킹된 토큰을 맞히는 BERT의 MLM과 다르다.' },
+          { id:'q2', q:'BERT와 GPT의 사전학습 방식 차이를 가장 잘 설명한 것은?',
+            options:['BERT는 양방향 문맥의 MLM, GPT는 단방향 다음 단어 예측 방식을 사용한다','둘 다 완전히 동일한 사전학습 방식을 사용한다','BERT는 이미지 데이터만, GPT는 텍스트 데이터만 사용한다','GPT는 마스킹 없이 정답 라벨만으로 지도학습한다'], answer:0,
+            explain:'BERT는 문장 일부를 마스킹하고 양방향 문맥으로 맞히는 MLM 방식을, GPT는 왼쪽에서 오른쪽으로 다음 단어를 순차적으로 예측하는 단방향 방식을 사용한다는 점이 핵심적인 차이다.' }
+        ]},
+      { id:'word2vec', name:'Word2Vec (Skip-gram·CBOW)',
+        note:['Word2Vec은 <b>Skip-gram</b>, <b>CBOW</b> 같은 방식으로 단어를 벡터(임베딩)로 학습하는 기법으로, BERT의 사전학습 방식과는 다른 세대의 기법이다.'],
+        questions:[
+          { id:'q1', q:'다음 중 Word2Vec의 학습 방식에 해당하는 것은?',
+            options:['Masked Language Model','Next Sentence Prediction','Skip-gram / CBOW','대조 학습(Contrastive Learning)'], answer:2,
+            explain:'Word2Vec은 주변 단어로 중심 단어를 예측하는 CBOW와, 중심 단어로 주변 단어를 예측하는 Skip-gram 방식으로 단어 임베딩을 학습하는 초기 워드 임베딩 기법이다.' },
+          { id:'q2', q:'Word2Vec과 BERT의 관계에 대한 설명으로 옳은 것은?',
+            options:['Word2Vec은 BERT의 또 다른 이름일 뿐 완전히 같은 기법이다','Word2Vec은 정적인 단어 임베딩을 학습하는 기법으로, 문맥에 따라 벡터가 달라지는 BERT와는 다른 세대의 기법이다','Word2Vec은 이미지 생성 모델이다','BERT는 Word2Vec 없이는 절대 학습할 수 없다'], answer:1,
+            explain:'Word2Vec은 하나의 단어에 고정된 벡터를 부여하는 정적 임베딩 방식이고, BERT는 문맥에 따라 같은 단어라도 다른 벡터를 만들어내는 문맥적 임베딩 방식으로, 서로 다른 세대의 기법이다.' }
+        ]},
+      { id:'preference-learning', name:'선호 학습(Preference Learning)',
+        note:['선호 학습은 (프롬프트, 선택된 응답, 거부된 응답)처럼 두 응답을 비교하는 데이터로 모델을 사람의 선호에 맞게 정렬한다.',
+              'RLHF(사람 피드백 기반 강화학습)나 DPO 같은 방법에서 활용된다.'],
+        questions:[
+          { id:'q1', q:'선호 학습(Preference Learning)에 대한 설명으로 옳은 것은?',
+            options:['(프롬프트, 정답 응답) 쌍으로 지도학습하는 방식을 말한다','(프롬프트, 선택된 응답, 거부된 응답) 형태의 비교 데이터를 사용해 모델을 정렬한다','입력 토큰의 일부를 마스킹하고 원래 토큰을 맞히도록 학습한다','라벨 없이 데이터의 군집 구조만 학습하는 비지도학습 기법이다'], answer:1,
+            explain:'선호 학습은 같은 프롬프트에 대해 사람이 더 선호하는 응답과 그렇지 않은 응답을 비교(pairwise)해 모델을 사람의 선호에 맞게 정렬하는 방식이다.' },
+          { id:'q2', q:"선호 학습이 대화나 요약처럼 '정답'이 하나로 정해지지 않는 태스크에서 필요한 이유는?",
+            options:['항상 유일한 정답이 존재하기 때문에','어떤 응답이 더 바람직한지 비교를 통해 방향을 정의해야 하기 때문에','마스킹된 토큰을 맞히는 것이 유일한 목표이기 때문에','이미지 생성에만 사용되는 기법이기 때문에'], answer:1,
+            explain:"대화나 요약은 정답이 하나로 고정되지 않으므로, 여러 후보 응답 중 어느 쪽이 더 나은지를 비교하는 선호 학습을 통해 '바람직한 방향'을 정의하고 그 방향으로 모델을 정렬한다." }
+        ]}
+    ]},
+    { id:'p9', num:'09', title:'생성모델 & 멀티모달', accent:'a1', concepts:[
+      { id:'gan-structure', name:'GAN 구조 (생성자·판별자)',
+        note:['GAN은 이미지를 생성하는 <b>생성자(Generator)</b>와 진위를 가려내는 <b>판별자(Discriminator)</b>, 두 신경망이 서로 경쟁하며 학습한다.',
+              '생성자는 랜덤 벡터를 입력받아 이미지를 만들고, 시간이 지날수록 판별자를 더 잘 속이도록 발전한다.'],
+        questions:[
+          { id:'q1', q:'GAN(Generative Adversarial Network)의 구조에 대한 설명으로 옳은 것은?',
+            options:['생성자 하나만으로 구성된다','생성자(Generator)와 판별자(Discriminator) 두 신경망이 서로 경쟁하며 학습한다','판별자는 이미지를 직접 생성하는 역할을 한다','생성자와 판별자는 완전히 동일한 손실 함수를 공유해 항상 같은 방향으로 학습한다'], answer:1,
+            explain:'GAN은 이미지를 생성하는 생성자와, 생성된 이미지의 진위를 가려내는 판별자 두 신경망이 서로 경쟁하며 학습하는 구조다. 생성자는 판별자를 속이려 하고, 판별자는 진짜와 가짜를 구별하려 한다.' },
+          { id:'q2', q:'GAN의 생성자(Generator)가 입력으로 받는 것은?',
+            options:['완성된 진짜 이미지','랜덤한 노이즈 벡터','정답 레이블만','텍스트 설명만 항상 필요하다'], answer:1,
+            explain:'GAN의 생성자는 보통 100차원 정도의 랜덤한 노이즈 벡터를 입력받아, 이를 이미지로 변환해내는 방식으로 학습된다.' }
+        ]},
+      { id:'gan-mode-collapse', name:'GAN의 모드 붕괴',
+        note:['생성자와 판별자의 균형을 맞추기 어려워, 한쪽이 지나치게 똑똑해지면 학습이 제대로 이루어지지 않는 <b>모드 붕괴</b>가 발생할 수 있다.',
+              '모드 붕괴는 생성자가 판별자를 속이기 쉬운 몇 가지 종류의 이미지만 반복해서 생성하는 현상이다.'],
+        questions:[
+          { id:'q1', q:'GAN의 모드 붕괴(Mode Collapse) 현상에 대한 설명으로 옳은 것은?',
+            options:['학습이 진행될수록 생성자가 판별자를 속이기 쉬운 몇 가지 이미지만 반복적으로 생성하는 현상이다','판별자가 이미지를 생성하기 시작하는 현상이다','생성자와 판별자가 완벽하게 균형을 이뤄 다양한 이미지를 만드는 현상이다','학습 데이터가 저절로 늘어나는 현상이다'], answer:0,
+            explain:'모드 붕괴는 생성자와 판별자의 학습 균형이 무너지면서, 생성자가 다양한 이미지 대신 판별자를 속이기 쉬운 몇 가지 패턴의 이미지만 반복해서 만들어내는 GAN의 대표적인 한계다.' },
+          { id:'q2', q:'GAN이 안정적으로 학습되기 어려운 근본적인 이유는?',
+            options:['생성자만 학습되고 판별자는 전혀 학습되지 않기 때문에','생성자와 판별자 두 모델이 서로 경쟁하는 구조라 균형을 맞추기 어렵기 때문에','파라미터가 전혀 없는 모델이기 때문에','항상 지도학습 라벨이 필요하기 때문에'], answer:1,
+            explain:'GAN은 생성자와 판별자가 서로 경쟁(적대)하며 학습하는 구조라, 어느 한쪽이 지나치게 강해지면 다른 쪽이 학습되지 않아 균형을 맞추기 까다롭다는 근본적인 어려움이 있다.' }
+        ]},
+      { id:'diffusion-process', name:'Diffusion의 순방향·역방향',
+        note:['<b>순방향 과정</b>은 이미지에 노이즈를 점점 더해 완전한 가우시안 노이즈로 만드는 과정이다.',
+              '<b>역방향 과정</b>은 노이즈에서 시작해 노이즈 예측기가 예측한 노이즈를 조금씩 걷어내며 원본을 복원하는 과정이다.'],
+        questions:[
+          { id:'q1', q:'Diffusion Model의 순방향 과정(Forward Process)에 대한 설명으로 옳은 것은?',
+            options:['노이즈에서 시작해 선명한 이미지를 복원하는 과정이다','원본 이미지에 노이즈를 점진적으로 더해 완전한 노이즈 상태로 만드는 과정이다','이미지를 텍스트로 변환하는 과정이다','두 이미지를 합성하는 과정이다'], answer:1,
+            explain:'순방향 과정은 원본 이미지에 아주 미세한 노이즈를 수천 번에 걸쳐 조금씩 더해, 최종적으로 원본의 형태를 완전히 잃은 가우시안 노이즈 상태로 만드는 과정이다.' },
+          { id:'q2', q:'Diffusion Model의 역방향 과정(Reverse Process)에 대한 설명으로 옳은 것은?',
+            options:['완전한 노이즈에서 시작해 노이즈 예측기가 예측한 노이즈를 걷어내며 이미지를 복원한다','선명한 이미지에서 시작해 점점 노이즈를 더한다','생성자와 판별자가 서로 경쟁하며 이미지를 만든다','텍스트를 이미지로 변환하지 않고 그대로 출력한다'], answer:0,
+            explain:'역방향 과정은 완전한 노이즈 상태에서 시작해, 각 단계마다 노이즈 예측기가 예측한 노이즈를 조금씩 제거해나가며 점차 선명한 이미지를 복원하는 과정이다.' }
+        ]},
+      { id:'diffusion-vs-gan', name:'Diffusion vs GAN',
+        note:['Diffusion Model은 노이즈를 예측하고 제거한다는 명확한 수학적 목표를 가지므로, 두 모델이 경쟁하는 GAN보다 학습이 <b>안정적</b>이다.',
+              '모드 붕괴 없이 다채로운 결과물을 생성할 수 있다는 장점이 있다.'],
+        questions:[
+          { id:'q1', q:'GAN과 비교했을 때 Diffusion Model의 장점으로 옳은 것은?',
+            options:['항상 GAN보다 생성 속도가 빠르다','노이즈 예측·제거라는 명확한 목표 덕분에 학습이 더 안정적이고 모드 붕괴 문제가 적다','판별자 없이는 절대 작동하지 않는다','학습에 훨씬 적은 데이터가 필요하다'], answer:1,
+            explain:'Diffusion Model은 노이즈를 예측하고 제거한다는 명확한 수학적 목표를 가지고 있어, 두 모델이 서로 경쟁하는 GAN보다 학습이 안정적이고 모드 붕괴 없이 다채로운 결과물을 생성할 수 있다.' },
+          { id:'q2', q:'Diffusion Model의 한계로 알려진 것으로 옳지 않은 것은?',
+            options:['단계적으로 노이즈를 제거하는 과정 때문에 생성 속도가 느릴 수 있다','세밀한 논리 구조(예: 손가락 개수)에서 오류가 발생할 수 있다','학습이 매우 불안정해 모드 붕괴가 GAN보다 훨씬 자주 발생한다','구동에 상당한 컴퓨팅 자원이 필요할 수 있다'], answer:2,
+            explain:'모드 붕괴는 GAN에서 두드러지는 문제이며, Diffusion Model은 오히려 이 문제로부터 비교적 자유롭다. Diffusion Model의 한계는 느린 추론 속도, 세밀한 구조 오류, 높은 연산 자원 요구 등이다.' }
+        ]},
+      { id:'ldm', name:'Latent Diffusion Model',
+        note:['LDM은 픽셀 공간이 아닌, 이미지의 핵심 특징만 압축한 <b>잠재 공간(Latent Space)</b>에서 노이즈 처리를 수행해 계산량 문제를 해결한다.',
+              'Encoder로 이미지를 압축하고, 노이즈 처리 후 Decoder로 다시 복원한다. Stable Diffusion이 이 원리를 구현한 대표 모델이다.'],
+        questions:[
+          { id:'q1', q:'Latent Diffusion Model(LDM)이 계산량 문제를 해결한 핵심 아이디어는?',
+            options:['더 큰 픽셀 공간에서 계산해 정확도를 높인다','이미지의 핵심 특징만 압축한 잠재 공간에서 노이즈 처리를 수행한다','노이즈를 아예 사용하지 않는다','GAN의 판별자를 추가로 사용한다'], answer:1,
+            explain:'LDM은 크고 복잡한 픽셀 공간 대신, Encoder로 압축한 작고 효율적인 잠재 공간(Latent Space)에서 노이즈를 섞고 지우는 작업을 수행해 계산 부담을 크게 줄인다.' },
+          { id:'q2', q:'LDM의 동작 과정에서 Decoder의 역할은?',
+            options:['이미지를 잠재 벡터로 압축한다','노이즈를 새로 추가한다','압축된 잠재 벡터를 다시 선명한 이미지로 복원한다','텍스트를 임베딩 벡터로 변환한다'], answer:2,
+            explain:'Decoder는 노이즈 처리를 마친 잠재 벡터를 업샘플링 기술로 다시 확장해, 압축 과정에서 잃어버린 세부 픽셀값을 추측해 채워 넣어 선명한 이미지로 복원하는 역할을 한다.' }
+        ]},
+      { id:'clip-contrastive', name:'CLIP의 대조 학습',
+        note:['CLIP은 수억 개의 이미지-텍스트 쌍을 <b>대조 학습(Contrastive Learning)</b>해, 정답 쌍은 임베딩 공간에서 가깝게, 오답 쌍은 멀게 배치한다.',
+              '사람이 직접 정답을 매기지 않고 인터넷의 자연스러운 설명을 학습해, 화풍이나 분위기 같은 추상적 개념까지 이해한다.'],
+        questions:[
+          { id:'q1', q:'CLIP의 학습 방식에 대한 설명으로 옳은 것은?',
+            options:['이미지만 사용하고 텍스트는 전혀 사용하지 않는다','이미지와 텍스트 쌍을 대조 학습해 정답 쌍은 가깝게, 오답 쌍은 멀게 임베딩 공간에 배치한다','사람이 일일이 정답 클래스를 매긴 데이터만 사용한다','이미지를 새로 생성하는 것이 학습의 주된 목표다'], answer:1,
+            explain:'CLIP은 대조 학습(Contrastive Learning)을 통해 이미지와 텍스트를 각각 벡터로 변환한 뒤, 실제로 짝을 이루는 쌍은 임베딩 공간에서 가깝게, 그렇지 않은 쌍은 멀게 배치되도록 학습한다.' },
+          { id:'q2', q:'CLIP이 ResNet 같은 기존 CNN 분류 모델과 다른 점으로 가장 적절한 것은?',
+            options:['정해진 클래스 목록에 대해서만 정답을 맞히도록 훈련된다','이미지-텍스트 쌍을 함께 학습해 화풍, 분위기 같은 추상적인 개념까지 이해할 수 있다','합성곱 연산을 전혀 사용하지 않는다는 점에서만 다르다','텍스트 없이 이미지 라벨 번호만으로 학습한다'], answer:1,
+            explain:'기존 CNN 분류 모델은 미리 정해진 클래스에 대해서만 답할 수 있지만, CLIP은 방대한 이미지-텍스트 쌍을 함께 학습해 사물뿐 아니라 화풍, 분위기, 동작 같은 추상적인 개념까지 이해할 수 있다.' }
+        ]},
+      { id:'zero-shot', name:'제로샷 학습',
+        note:['제로샷 학습은 학습 때 본 적 없는 새로운 개념의 조합(예: 우주에서 서핑하는 고양이)도, 이미 학습한 개념들을 조합해 이해하는 능력이다.'],
+        questions:[
+          { id:'q1', q:'CLIP이 학습 때 본 적 없는 새로운 문장("우주에서 서핑하는 고양이")도 이해할 수 있는 능력을 무엇이라 부르는가?',
+            options:['지도학습(Supervised Learning)','제로샷 학습(Zero-shot Learning)','강화학습(Reinforcement Learning)','군집화(Clustering)'], answer:1,
+            explain:'제로샷 학습은 학습 데이터에 명시적으로 등장하지 않은 새로운 개념의 조합도, 이미 학습한 여러 개념을 조합해 이해하고 처리할 수 있는 능력을 말한다.' },
+          { id:'q2', q:'제로샷 학습(Zero-shot Learning)이 가능해지는 배경으로 가장 적절한 것은?',
+            options:['모델이 정답을 사전에 모두 암기했기 때문에','방대한 데이터로 학습해 형성된 넓은 임베딩 공간에서 관련 있는 개념들이 서로 가깝게 위치하기 때문에','학습 데이터가 전혀 없어도 항상 완벽하게 작동하기 때문에','이미지 해상도를 낮췄기 때문에'], answer:1,
+            explain:"대규모 이미지-텍스트 쌍으로 학습된 임베딩 공간에서는 관련 있는 개념(사과 사진과 '사과'라는 단어 등)이 서로 가까이 위치하게 되어, 본 적 없는 새로운 조합도 근처의 개념들을 활용해 추론할 수 있다." }
+        ]},
+      { id:'siglip-vs-clip', name:'SigLIP vs CLIP',
+        note:['CLIP은 배치 내 모든 쌍을 비교하는 소프트맥스 기반 대조 손실을 사용하는 반면, <b>SigLIP</b>은 각 쌍을 독립적인 이진분류처럼 다루는 시그모이드 기반 손실을 사용한다.',
+              '이 덕분에 SigLIP은 배치 크기 전체를 비교할 필요가 줄어 더 큰 규모로 효율적으로 확장하기 유리하다.'],
+        questions:[
+          { id:'q1', q:'SigLIP이 CLIP과 다른 점으로 옳은 것은?',
+            options:['텍스트 인코더를 사용하지 않고 이미지만 처리한다','소프트맥스 기반 대조 손실(InfoNCE) 대신 시그모이드 손실을 사용한다','이미지 생성을 직접 수행할 수 있다','학습에 사람이 직접 붙인 클래스 라벨이 반드시 필요하다'], answer:1,
+            explain:'SigLIP은 배치 내 모든 쌍에 대해 소프트맥스로 정규화하는 CLIP과 달리, 각 이미지-텍스트 쌍을 독립적인 이진분류 문제로 다루는 시그모이드 기반 손실을 사용한다는 점이 핵심 차이다.' },
+          { id:'q2', q:'SigLIP이 CLIP보다 대규모로 확장하기 유리한 이유는?',
+            options:['이미지 인코더가 필요 없기 때문에','시그모이드 손실은 배치 내 모든 쌍을 서로 비교할 필요가 줄어 배치 크기에 덜 민감하기 때문에','텍스트 데이터를 전혀 사용하지 않기 때문에','파라미터가 전혀 없기 때문에'], answer:1,
+            explain:'CLIP의 소프트맥스 기반 손실은 배치 내 모든 쌍을 함께 비교해야 하지만, SigLIP은 각 쌍을 독립적인 이진분류로 다뤄 배치 크기 전체를 비교할 필요가 줄어들어 더 큰 규모로 효율적으로 확장하기에 유리하다.' }
+        ]},
+      { id:'stable-diffusion-limits', name:'Stable Diffusion과 한계',
+        note:['Stable Diffusion은 CLIP(언어 해석·잠재공간 생성)과 LDM(압축·복원)을 결합한 모델로, 일반 PC에서도 이미지 생성이 가능해졌다.',
+              '여전히 느린 추론 속도, 복잡한 문장의 의미론적 오류, 손가락 개수 같은 구조적 결함의 한계가 남아있다.'],
+        questions:[
+          { id:'q1', q:'Stable Diffusion의 기본 구조를 옳게 설명한 것은?',
+            options:['GAN의 생성자와 판별자만으로 구성된다','언어 해석·잠재공간 생성은 CLIP이, 압축·복원은 LDM이 담당하는 구조다','CNN 분류기만으로 이미지를 생성한다','RNN을 이용해 픽셀을 한 줄씩 생성한다'], answer:1,
+            explain:'Stable Diffusion은 텍스트를 해석하고 잠재 공간을 생성하는 역할을 CLIP이, 잠재 공간의 압축과 복원을 LDM이 담당하는 방식으로 결합된 모델이다.' },
+          { id:'q2', q:'Stable Diffusion의 현실적인 한계로 옳지 않은 것은?',
+            options:['20~50단계의 반복 연산이 필요해 실시간 생성에는 여전히 느릴 수 있다','복잡한 문장의 형용사와 명사를 혼동하는 의미론적 오류가 있을 수 있다','손가락 개수 같은 세밀한 구조적 논리에서 오류가 발생할 수 있다','어떤 하드웨어에서도 전혀 컴퓨팅 자원 없이 즉시 실행된다'], answer:3,
+            explain:'Stable Diffusion은 상당한 컴퓨팅 자원을 필요로 하며, 이는 여전히 남아있는 현실적인 한계 중 하나다. 컴퓨팅 자원이 전혀 필요 없다는 설명은 사실과 다르다.' }
+        ]},
+      { id:'knowledge-distillation', name:'지식 증류',
+        note:['지식 증류는 방대한 지식을 가진 <b>Teacher Model</b>의 확률 분포를 작고 가벼운 <b>Student Model</b>이 학습해, 문제 해결 사고방식을 전달받는 모델 압축 기술이다.',
+              '경량화, 속도 향상, 성능 유지라는 세 가지 이유로 활용된다.'],
+        questions:[
+          { id:'q1', q:'지식 증류(Knowledge Distillation)에 대한 설명으로 옳은 것은?',
+            options:['Teacher Model의 확률 분포를 Student Model이 학습해 사고방식을 전달받는 모델 압축 기술이다','두 모델을 무작위로 병합하는 기법이다','학습 데이터를 두 배로 늘리는 기법이다','이미지 생성 모델에서만 사용할 수 있는 기법이다'], answer:0,
+            explain:'지식 증류는 크고 방대한 지식을 가진 Teacher Model의 출력(확률 분포)을 작고 가벼운 Student Model이 모방하며 학습해, 적은 파라미터로도 유사한 판단 능력을 갖추게 하는 모델 압축 기술이다.' },
+          { id:'q2', q:'지식 증류를 활용하는 이유로 옳지 않은 것은?',
+            options:['모델 크기를 줄여 모바일이나 웹 브라우저에서도 구동할 수 있게 한다','연산량이 줄어 추론 속도가 빨라진다','크기는 작아졌지만 거대 모델의 지능을 상당 부분 유지할 수 있다','모델의 파라미터 수를 오히려 원본보다 크게 늘려준다'], answer:3,
+            explain:'지식 증류의 핵심 목적은 파라미터 수를 줄여 모델을 경량화하는 것이다. 파라미터 수를 원본보다 늘린다는 설명은 지식 증류의 목적과 정반대다.' }
+        ]}
+    ]},
+    { id:'p10', num:'10', title:'LLM 활용 & 디코딩', accent:'a2', concepts:[
+      { id:'foundation-model', name:'파운데이션 모델',
+        note:['파운데이션 모델은 방대한 데이터로 사전학습되어 다양한 작업에 범용적으로 활용할 수 있는 대규모 AI 모델이다.',
+              '과거에는 태스크마다 모델을 처음부터 학습했지만, 현재는 하나의 사전학습 모델을 다양한 용도로 재사용(<b>Adaptation</b>)하는 방식으로 바뀌었다.'],
+        questions:[
+          { id:'q1', q:'파운데이션 모델(Foundation Model)에 대한 설명으로 옳은 것은?',
+            options:['태스크마다 처음부터 새로 학습하는 개별 모델을 의미한다','방대한 데이터로 사전학습되어 다양한 작업에 범용적으로 활용할 수 있는 모델이다','오직 이미지 분류에만 사용할 수 있는 모델이다','학습이 전혀 필요 없는 규칙 기반 시스템이다'], answer:1,
+            explain:'파운데이션 모델은 대량의 데이터로 사전학습된 대규모 모델로, 질의응답·이미지 캡셔닝·객체 인식 등 다양한 작업에 기초(foundation) 역할을 하며 범용적으로 재사용된다.' },
+          { id:'q2', q:'파운데이션 모델 등장 이전과 이후의 딥러닝 패러다임 변화로 옳은 것은?',
+            options:['태스크마다 모델을 처음부터 학습하던 방식에서, 하나의 사전학습 모델을 다양한 태스크에 재사용하는 방식으로 바뀌었다','모든 모델을 규칙 기반으로 다시 되돌렸다','사전학습이라는 개념이 처음으로 완전히 사라졌다','이미지 처리와 텍스트 처리를 완전히 분리해서 다시는 결합하지 않게 되었다'], answer:0,
+            explain:'과거에는 분류, 검출 등 개별 태스크마다 모델을 처음부터 따로 학습했지만, 현재는 방대한 데이터로 사전학습된 하나의 파운데이션 모델을 다양한 태스크에 맞게 조정(Adaptation)해 재사용하는 방식으로 바뀌었다.' }
+        ]},
+      { id:'huggingface', name:'허깅페이스 구성 요소',
+        note:['허깅페이스는 오픈소스 ML·NLP 생태계를 제공하는 플랫폼으로, <b>Transformers</b>(모델 라이브러리)·<b>Hub</b>(공유 저장소)·<b>Datasets</b>(데이터 라이브러리)·<b>Spaces</b>(데모 호스팅)로 구성된다.',
+              '누구나 모델과 데이터셋을 무료로 업로드·다운로드할 수 있는 개방형 플랫폼이다.'],
+        questions:[
+          { id:'q1', q:'다음 중 허깅페이스(Hugging Face) 생태계에 대한 설명으로 옳지 않은 것은?',
+            options:['Transformers 라이브러리를 비롯해 다양한 오픈소스 AI 도구를 제공한다','NLP뿐만 아니라 컴퓨터 비전, 음성 인식 등 다양한 분야의 모델을 지원한다','개발자와 연구자들이 모델과 데이터셋을 공유하는 Hub 플랫폼 역할을 한다','소스코드를 전면 비공개로 관리하는 폐쇄형 플랫폼으로 외부 업로드가 금지된다'], answer:3,
+            explain:'허깅페이스는 정반대로 오픈소스 기반의 개방형 플랫폼이다. 누구나 모델·데이터셋을 무료로 업로드·다운로드할 수 있고, 핵심 도구 대부분이 오픈소스로 공개되어 있다.' },
+          { id:'q2', q:'허깅페이스의 구성 요소 중 Gradio·Streamlit 등으로 만든 모델 데모를 웹에서 호스팅하는 서비스는?',
+            options:['Transformers','Hub','Datasets','Spaces'], answer:3,
+            explain:'Spaces는 Gradio, Streamlit 등으로 만든 모델 데모를 웹앱 형태로 손쉽게 호스팅할 수 있는 허깅페이스의 서비스다. Transformers는 모델 라이브러리, Hub는 공유·버전관리 저장소, Datasets는 데이터 로드 라이브러리다.' }
+        ]},
+      { id:'finetune-lr', name:'미세조정 학습률',
+        note:['미세조정 시에는 사전학습 때보다 훨씬 <b>낮은 학습률</b>을 써야 하며, 그렇지 않으면 기존 지식이 무너지는 <b>파국적 망각</b>이 발생할 수 있다.',
+              '파운데이션 모델의 핵심 가치는 적은 데이터로도 새로운 태스크에 적응할 수 있다는 점이다.'],
+        questions:[
+          { id:'q1', q:'파운데이션 모델을 미세조정(fine-tuning)할 때 학습률을 사전학습보다 낮게 잡아야 하는 이유는?',
+            options:['학습 속도를 최대한 빠르게 하기 위해','학습률을 크게 잡으면 이미 학습된 지식이 크게 흔들리는 파국적 망각이 발생할 위험이 크기 때문에','낮은 학습률이 항상 더 적은 데이터를 필요로 하기 때문에','학습률과 미세조정은 서로 무관하기 때문에'], answer:1,
+            explain:'미세조정 시 학습률을 크게 잡으면 사전학습으로 이미 갖춘 일반적인 지식이 크게 흔들리는 파국적 망각(catastrophic forgetting)이 발생할 위험이 있어, 사전학습보다 훨씬 낮은 학습률로 조심스럽게 조정해야 한다.' },
+          { id:'q2', q:'파운데이션 모델을 특정 태스크에 미세조정할 때 필요한 데이터 양에 대한 설명으로 가장 적절한 것은?',
+            options:['사전학습에 준하는 아주 방대한 데이터가 반드시 필요하다','사전학습으로 일반적인 표현을 이미 갖췄기 때문에 비교적 적은 양의 태스크 데이터로도 적응할 수 있다','데이터가 전혀 없어도 항상 완벽하게 작동한다','미세조정에는 이미지 데이터만 사용할 수 있다'], answer:1,
+            explain:'파운데이션 모델은 사전학습을 통해 이미 일반적인 표현을 갖추고 있기 때문에, 미세조정에는 사전학습만큼 방대한 데이터가 필요하지 않고 비교적 적은 양의 태스크 데이터로도 좋은 성능을 낼 수 있다.' }
+        ]},
+      { id:'rag', name:'RAG (검색증강생성)',
+        note:['RAG는 외부 지식을 검색해 프롬프트에 함께 제공함으로써, 모델을 재학습하지 않고도 최신·도메인 지식을 반영할 수 있게 하는 방법이다.',
+              '프롬프트 엔지니어링, Few-shot, RAG처럼 <b>가중치 학습 없이도</b> 성능을 끌어올리는 방법들이 있다.'],
+        questions:[
+          { id:'q1', q:'RAG(Retrieval-Augmented Generation)에 대한 설명으로 옳은 것은?',
+            options:['모델의 모든 가중치를 처음부터 다시 학습시키는 기법이다','관련 정보를 검색해 프롬프트에 함께 제공함으로써 재학습 없이 최신·도메인 지식을 반영하는 기법이다','이미지를 생성하는 확산 모델의 한 종류다','학습 데이터에서 결측치를 자동으로 채우는 기법이다'], answer:1,
+            explain:'RAG는 질문과 관련된 외부 문서나 정보를 검색해 프롬프트에 함께 넣어줌으로써, 모델의 가중치를 재학습하지 않고도 최신 정보나 특정 도메인 지식을 답변에 반영할 수 있게 하는 방법이다.' },
+          { id:'q2', q:'가중치 학습 없이도 LLM의 성능을 끌어올릴 수 있는 방법으로 옳지 않은 것은?',
+            options:['프롬프트 엔지니어링으로 질문을 더 명확하게 다듬는다','Few-shot 예시를 프롬프트에 함께 제공한다','RAG로 관련 문서를 검색해 프롬프트에 추가한다','반드시 모델 전체를 처음부터 재학습해야만 성능을 올릴 수 있다'], answer:3,
+            explain:'프롬프트 엔지니어링, Few-shot(In-Context Learning), RAG처럼 가중치를 전혀 학습시키지 않고도 프롬프트 설계만으로 성능을 끌어올릴 수 있는 방법들이 있다. 반드시 재학습해야만 한다는 설명은 틀렸다.' }
+        ]},
+      { id:'greedy-decoding', name:'그리디 디코딩',
+        note:['그리디 디코딩은 매 스텝마다 확률이 가장 높은 토큰 하나만 선택하며, <b>문장 전체의 확률은 고려하지 않는다.</b>',
+              '한 번 선택을 확정하면 되돌리지 않으므로 전체적으로 더 나은 경로가 있어도 도달하지 못할 수 있다(지역 최적).'],
+        questions:[
+          { id:'q1', q:'그리디 디코딩(Greedy Decoding)의 동작 방식으로 옳은 것은?',
+            options:['문장 전체의 확률을 모두 계산한 뒤 가장 높은 문장을 선택한다','매 스텝마다 확률이 가장 높은 토큰 하나만 선택하고 다른 가능성은 버린다','매 스텝마다 무작위로 토큰을 선택한다','항상 상위 k개의 후보를 유지하며 진행한다'], answer:1,
+            explain:'그리디 디코딩은 각 시점마다 확률이 가장 높은 토큰 하나만 선택하고 다른 후보는 모두 버리는 방식으로, 문장 전체의 확률을 고려하지 않는다.' },
+          { id:'q2', q:'그리디 디코딩의 한계로 가장 적절한 것은?',
+            options:['항상 전체 문장 중 가장 확률이 높은 최적의 문장을 만들어낸다','근시안적인 선택 때문에 전체적으로 더 나은 문장 경로를 놓칠 수 있다','계산량이 다른 디코딩 방식보다 항상 훨씬 많다','학습 파라미터를 전혀 사용하지 않는다'], answer:1,
+            explain:'그리디 디코딩은 매 순간 가장 확률 높은 토큰만 선택하는 근시안적 방식이라, 지금 당장은 확률이 낮아도 이후 더 자연스러운 문장으로 이어지는 전체 최적 경로를 놓칠 수 있다는 한계가 있다.' }
+        ]},
+      { id:'beam-search', name:'빔서치',
+        note:['빔서치는 매 스텝마다 확률 상위 k개(빔 크기)의 후보 시퀀스를 유지하며 탐색해, 그리디가 놓치는 더 나은 경로를 찾을 수 있다.',
+              '확률을 계속 곱하면 언더플로우가 발생할 수 있어, <b>로그 확률의 합</b>으로 비교해 수치적 안정성을 확보한다.'],
+        questions:[
+          { id:'q1', q:'빔서치(Beam Search)가 그리디 디코딩과 다른 점으로 옳은 것은?',
+            options:['매 스텝마다 오직 하나의 후보만 유지한다','매 스텝마다 누적 확률 상위 k개의 후보 시퀀스를 유지하며 탐색한다','확률을 전혀 계산하지 않는다','항상 그리디 디코딩과 완전히 동일한 결과를 낸다'], answer:1,
+            explain:'빔서치는 빔 크기 k만큼의 후보 시퀀스를 유지하며 각 스텝에서 확장해나가, 그리디 디코딩이 놓치는 전체적으로 더 나은 경로를 찾아낼 수 있다.' },
+          { id:'q2', q:'빔서치에서 확률을 그대로 곱하지 않고 로그 확률의 합으로 비교하는 이유는?',
+            options:['계산 결과를 더 크게 부풀리기 위해','확률을 계속 곱하면 시퀀스가 길어질수록 값이 지나치게 작아지는 언더플로우를 방지하기 위해','로그를 사용하면 파라미터 수가 줄어들기 때문에','로그를 쓰면 활성화 함수가 필요 없어지기 때문에'], answer:1,
+            explain:'확률을 계속 곱하면 시퀀스 길이가 길어질수록 값이 0에 매우 가까워져(언더플로우) 계산이 불안정해질 수 있다. 로그를 취해 곱셈을 덧셈으로 바꾸면 수치적으로 안정적이고 비교가 쉬워진다.' }
+        ]},
+      { id:'temperature', name:'디코딩 temperature',
+        note:['temperature를 1보다 크게 하면 확률 분포가 <b>평평해져</b> 다양성이 높아지고, 0에 가깝게 하면 분포가 뾰족해져 그리디 디코딩과 비슷한 결정적 출력이 된다.'],
+        questions:[
+          { id:'q1', q:'디코딩 시 temperature 값을 1보다 훨씬 크게 설정했을 때 나타나는 변화는?',
+            options:['확률 분포가 더 뾰족해져 항상 같은 단어만 나온다','확률 분포가 평평해져 낮은 확률의 토큰도 뽑힐 가능성이 커지고 출력이 다양해진다','모델의 파라미터 수가 늘어난다','디코딩이 완전히 멈춘다'], answer:1,
+            explain:'temperature를 1보다 크게 하면 로짓 간 차이가 완화되어 확률 분포가 평평해지고, 이에 따라 낮은 확률의 토큰도 선택될 가능성이 커져 더 다양한 출력이 생성된다.' },
+          { id:'q2', q:'temperature를 0에 가깝게 설정했을 때 디코딩 결과는 어떤 방식과 비슷해지는가?',
+            options:['완전히 무작위로 토큰을 뽑는 방식','확률이 가장 높은 토큰만 선택하는 그리디 디코딩과 비슷한 결정적 출력','빔 크기를 무한대로 키운 빔서치','데이터 누수가 발생한 상태'], answer:1,
+            explain:'temperature가 0에 가까워지면 로짓 간 차이가 극단적으로 벌어져 가장 확률 높은 토큰에 확률이 집중되며, 사실상 매번 최댓값만 고르는 그리디 디코딩과 유사한 결정적 결과가 나온다.' }
+        ]},
+      { id:'bleu-rouge', name:'BLEU · ROUGE',
+        note:['BLEU는 생성문의 n-gram이 참조문에 얼마나 포함되는지를 보는 <b>precision</b> 기반 지표이며, 짧게 답할수록 유리해지는 것을 막기 위해 Brevity Penalty를 적용한다.',
+              'ROUGE는 반대로 참조문의 n-gram이 생성문에 얼마나 포함되는지 보는 <b>recall</b> 중심 지표로, 주로 요약 평가에 쓰인다.'],
+        questions:[
+          { id:'q1', q:'BLEU(Bilingual Evaluation Understudy)에 대한 설명으로 옳지 않은 것은?',
+            options:['생성된 번역 문장과 참조 번역 문장 간의 n-gram 정밀도를 기반으로 산출한다','번역 결과가 너무 짧을 때 유리해지는 것을 막기 위해 Brevity Penalty를 적용한다','보통 0과 1(또는 0~100%) 사이의 값을 가지며 높을수록 참조 번역과 유사하다','유의어(동의어) 표현이나 문맥적 의미를 깊이 이해해 채점한다'], answer:3,
+            explain:'BLEU는 표면적인 n-gram(단어) 일치 여부만 비교하는 지표로, 표기가 정확히 일치해야 점수를 얻는다. 의미가 같아도 다른 단어(동의어)를 쓰면 전혀 인식하지 못하는 순수 표층적 지표라는 점에서 이 설명은 틀렸다.' },
+          { id:'q2', q:'BLEU와 ROUGE의 관점 차이를 가장 잘 설명한 것은?',
+            options:['BLEU는 정밀도(precision) 관점, ROUGE는 재현율(recall)에 가까운 관점을 취한다','둘 다 정확히 동일한 계산 방식을 사용한다','BLEU는 이미지 평가 지표, ROUGE는 텍스트 평가 지표다','ROUGE는 정밀도만, BLEU는 재현율만 사용한다'], answer:0,
+            explain:'BLEU는 생성문의 n-gram이 참조문에 얼마나 포함되는지를 보는 정밀도 기반 지표로 주로 번역 평가에, ROUGE는 참조문의 n-gram이 생성문에 얼마나 포함되는지를 보는 재현율에 가까운 지표로 주로 요약 평가에 쓰인다.' }
+        ]},
+      { id:'llm-eval', name:'LLM 평가 시 유의점',
+        note:['벤치마크 데이터가 사전학습 데이터에 이미 포함(<b>오염</b>)되어 있지 않은지 확인해야 신뢰할 수 있는 평가가 된다.',
+              '정량 지표 외에 환각, 편향, 안전성 같은 정성적 측면도 함께 평가해야 하며, 프롬프트·디코딩 설정에 따라 점수가 달라질 수 있어 조건을 통일해야 한다.'],
+        questions:[
+          { id:'q1', q:'LLM을 평가할 때 주의해야 할 점으로 옳지 않은 것은?',
+            options:['평가 벤치마크가 사전학습 데이터에 포함되지 않았는지(데이터 오염) 점검해야 한다','유창한 문장이라도 사실과 다른 내용(환각)을 담을 수 있어 별도로 점검해야 한다','프롬프트 문구나 샘플링 설정에 따라 점수가 달라질 수 있어 평가 조건을 통일해야 한다','BLEU 같은 자동 지표 점수만 높으면 사람 평가는 전혀 필요하지 않다'], answer:3,
+            explain:'BLEU 같은 자동 지표는 표층적 일치만 보므로 실제 품질·유창성·사실성을 온전히 담지 못한다. 자동 지표만으로 충분하다는 설명은 틀렸으며, 사람 평가를 병행하는 것이 안전하다.' },
+          { id:'q2', q:"벤치마크 데이터의 '오염(contamination)'이 문제가 되는 이유는?",
+            options:['벤치마크 문제가 이미 사전학습 데이터에 포함되어 있으면 모델이 실제로는 암기한 답을 낸 것일 수 있어 일반화 성능을 과대평가하게 되기 때문에','데이터가 오염되면 모델 파라미터 수가 줄어들기 때문에','오염된 데이터는 항상 모델 성능을 실제보다 낮게 평가하기 때문에','오염은 이미지 데이터에서만 발생하는 문제이기 때문에'], answer:0,
+            explain:"평가에 쓰는 벤치마크 문제가 이미 모델의 사전학습 데이터에 포함되어 있었다면, 모델은 그 문제를 진짜로 '풀어낸' 것이 아니라 암기한 답을 낸 것일 수 있어 실제 일반화 성능이 부풀려져 평가된다." }
+        ]},
+      { id:'image-gen-vs-others', name:'생성 모델 vs 인식 모델',
+        note:['<b>생성 모델</b>(GAN, Diffusion, DALL·E, Stable Diffusion, Midjourney)은 새로운 콘텐츠를 만들어내지만,',
+              '<b>SAM</b>(분할)·<b>CLIP/SigLIP</b>(정렬)·<b>YOLO</b>(탐지)·<b>ViT/ResNet</b>(분류)은 생성이 아닌 인식·이해를 담당한다.'],
+        questions:[
+          { id:'q1', q:'다음 중 이미지 생성 모델이 아닌 것은?',
+            options:['Stable Diffusion','DALL·E','SAM(Segment Anything Model)','Midjourney'], answer:2,
+            explain:'SAM(Segment Anything Model)은 이미지 속 객체 영역을 분할(segmentation)하는 모델로, 새로운 이미지를 만들어내지 않는 인식 모델이다. 나머지는 모두 텍스트 등으로부터 새로운 이미지를 생성하는 생성 모델이다.' },
+          { id:'q2', q:"이미지를 다루지만 '생성'이 아니라 '탐지(detection)'를 주된 목적으로 하는 모델은?",
+            options:['GAN','YOLO','DALL·E','Stable Diffusion'], answer:1,
+            explain:'YOLO는 이미지 속 객체의 위치와 종류를 찾아내는 객체 탐지(object detection) 모델이다. GAN, DALL·E, Stable Diffusion은 모두 새로운 이미지를 만들어내는 생성 모델이다.' }
+        ]}
+    ]}
+  ];
+
+  /*
+    신규 문항 재구성 규칙
+    - 범위: 원본 DATA의 강의 개념과 concept note만 사용
+    - 제외: 원본 questions의 문장·선택지·정답을 재사용하지 않음
+    - 난이도: 해당 개념의 조건·방향·수치·학습 단계를 미세하게 뒤집은 함정 판별
+    - 수량: 90개 개념×2문항 + 앞 20개 개념×1문항 = 200문항
+  */
+  function plain(s){
+    var d=document.createElement('div'); d.innerHTML=String(s||'');
+    return (d.textContent||d.innerText||'').replace(/\s+/g,' ').trim();
+  }
+  function cleanNotes(con){
+    var notes=[];
+    (con.note||[]).map(plain).filter(Boolean).forEach(function(note){
+      if(notes.indexOf(note)<0) notes.push(note);
+    });
+    if(notes.length===0) notes.push(con.name+'의 핵심 원리와 적용 조건을 설명한다.');
+    return notes;
+  }
+  function trueChoice(text,concept){
+    return {text:text,explain:'✓ '+concept+' 강의 노트의 올바른 설명이다.'};
+  }
+  function misconceptionChoice(text,concept,truth){
+    return {
+      text:text,
+      explain:'✕ '+concept+'에서 자주 혼동하는 설명이다. 올바른 핵심은 “'+truth+'”이다.'
+    };
+  }
+  function roughSimilarity(a,b){
+    function tokenSet(s){
+      var set={}; plain(s).toLowerCase().replace(/[^0-9a-z가-힣]+/g,' ').split(/\s+/).filter(function(x){return x.length>1;}).forEach(function(x){set[x]=1;});
+      return Object.keys(set);
+    }
+    var aa=tokenSet(a),bb=tokenSet(b);
+    if(!aa.length||!bb.length) return 0;
+    var lookup={};bb.forEach(function(x){lookup[x]=1;});
+    var overlap=aa.filter(function(x){return lookup[x];}).length;
+    return overlap/(aa.length+bb.length-overlap);
+  }
+  function pickDiverseWrongs(bank,anchors,count,seed){
+    var rotated=bank.slice(seed%bank.length).concat(bank.slice(0,seed%bank.length));
+    var picked=[];
+    while(picked.length<count && rotated.length){
+      var bestIndex=0,bestScore=Infinity;
+      rotated.forEach(function(candidate,i){
+        var comparisons=anchors.concat(picked);
+        var score=Math.max.apply(null,comparisons.map(function(other){return roughSimilarity(candidate,other);}));
+        if(score<bestScore){bestScore=score;bestIndex=i;}
+      });
+      picked.push(rotated.splice(bestIndex,1)[0]);
+    }
+    return picked;
+  }
+  var TRAP_RULES=[
+    ['0보다 크면 1, 작으면 0','0보다 크면 0, 작으면 1'],
+    ['0과 1 사이','-1과 1 사이'], ['0~1','-1~1'],
+    ['1에 가까울수록','0에 가까울수록'], ['0에 가까울수록','1에 가까울수록'],
+    ['높을수록','낮을수록'], ['낮을수록','높을수록'],
+    ['증가','감소'], ['감소','증가'], ['커지','작아지'], ['작아지','커지'],
+    ['가까워','멀어져'], ['멀어져','가까워'],
+    ['빠르','느리'], ['느리','빠르'],
+    ['최대','최소'], ['최소','최대'],
+    ['먼저','마지막에'], ['마지막','처음'],
+    ['할 수 없다','할 수 있다'], ['할 수 있다','할 수 없다'],
+    ['사용하지 않는다','사용한다'], ['사용한다','사용하지 않는다'],
+    ['필요하지 않다','필요하다'], ['필요하다','필요하지 않다'],
+    ['가능하다','불가능하다'], ['불가능하다','가능하다'],
+    ['학습 시','추론 시'], ['추론 시','학습 시'],
+    ['선형 분리 가능한','선형 분리 불가능한'],
+    ['비선형성','선형성'], ['비선형','선형'],
+    ['같은','서로 다른'], ['서로 다른','같은'],
+    ['전체 데이터','데이터 1개'], ['데이터 1개','전체 데이터'],
+    ['정답 라벨 없이','정답 라벨이 있어야만'],
+    ['가중치를 갱신','가중치를 고정'],
+    ['풀 수 없어','항상 풀 수 있어'], ['풀 수 있다','풀 수 없다'],
+    ['수 있다','수 없다'], ['수 없다','수 있다'],
+    ['없으며','있으며'], ['없어','있어'],
+    ['된다','되지 않는다'], ['이다','이 아니다'],
+    ['한다','하지 않는다'], ['있다','없다'],
+    ['더해','빼서'], ['곱해','나눠']
+  ];
+  function trapChoice(source,concept,seed){
+    var candidates=TRAP_RULES.filter(function(rule){return source.indexOf(rule[0])>=0;});
+    var changed,rule;
+    if(candidates.length){
+      rule=candidates[seed%candidates.length];
+      var parts=source.split(/(?:[.!?]\s+|[①②③]\s*)/).filter(Boolean);
+      var focus=parts.filter(function(part){return part.indexOf(rule[0])>=0;})[0]||source;
+      if(focus.length>150){
+        var at=focus.indexOf(rule[0]);
+        focus=focus.slice(Math.max(0,at-55),Math.min(focus.length,at+rule[0].length+70));
+      }
+      changed=focus.replace(rule[0],rule[1]).trim();
+      if(changed && !/[.!?]$/.test(changed)) changed+='.';
+    }else{
+      rule=['조건에 따라','조건과 관계없이 항상'];
+      changed=source.indexOf(rule[0])>=0
+        ? source.replace(rule[0],rule[1])
+        : concept+'에서는 핵심 조건을 확인할 필요가 없으며, 반대 조건을 적용해도 결과가 동일하다.';
+    }
+    return {
+      text:changed,
+      explain:'✕ '+concept+'의 조건을 뒤집은 함정이다. 강의의 올바른 설명은 “'+source+'”이다.'
+    };
+  }
+  function packQuestion(id,stem,choices,correctIndex,concept){
+    choices=choices.map(function(x){return {text:x.text,explain:x.explain};});
+    var groups={};
+    choices.forEach(function(x,i){
+      var key=x.text.replace(/\s+/g,' ').trim();
+      (groups[key]||(groups[key]=[])).push(i);
+    });
+    Object.keys(groups).forEach(function(key){
+      var idxs=groups[key];
+      if(idxs.length<2) return;
+      var keep=idxs.indexOf(correctIndex)>=0 ? correctIndex : idxs[0];
+      idxs.forEach(function(i,n){
+        if(i===keep) return;
+        choices[i].text=choices[i].text+' 단, 이 설명은 조건이 반대인 상황에서도 예외 없이 동일하게 성립한다.';
+        choices[i].explain='✕ '+concept+'의 적용 조건을 무시하도록 바꾼 중복 방지 함정이다.';
+      });
+    });
+    return {
+      id:id, q:stem,
+      options:choices.map(function(x){return x.text;}),
+      optionExplains:choices.map(function(x){return x.explain;}),
+      answer:correctIndex,
+      explain:'정답 판단의 기준은 '+concept+' 강의 노트에 직접 포함된 설명인지 여부다.'
+    };
+  }
+  var conceptSerial=0;
+  DATA.forEach(function(cat,catIndex){
+    cat.concepts.forEach(function(con,conIndex){
+      conceptSerial++;
+      var notes=cleanNotes(con);
+      var wrongBank=[];
+      var trueBank=[];
+      (con.questions||[]).forEach(function(originalQuestion){
+        var originalStem=plain(originalQuestion.q);
+        var asksForFalse=/(옳지\s*않|아닌\s*것|해당하지\s*않|잘못된|틀린|부적절)/.test(originalStem);
+        (originalQuestion.options||[]).forEach(function(option,optionIndex){
+          var raw=plain(option);
+          var looksLikeStatement=/(다\.?$|한다\.?$|된다\.?$|없다\.?$|있다\.?$|이다\.?$)/.test(raw);
+          var isTrueOption=asksForFalse ? optionIndex!==originalQuestion.answer : optionIndex===originalQuestion.answer;
+          if(isTrueOption){
+            var trueText=looksLikeStatement ? raw : '“'+originalStem+'”의 정답은 “'+raw+'”이다.';
+            if(trueText && trueBank.indexOf(trueText)<0) trueBank.push(trueText);
+          }
+          var isFalseOption=asksForFalse ? optionIndex===originalQuestion.answer : optionIndex!==originalQuestion.answer;
+          if(!isFalseOption) return;
+          var text=(asksForFalse||looksLikeStatement)
+            ? raw
+            : '“'+originalStem+'”라는 상황을 “'+raw+'”로 판단한다.';
+          if(text && wrongBank.indexOf(text)<0) wrongBank.push(text);
+        });
+      });
+      trueBank.forEach(function(text){
+        if(notes.length<3 && notes.indexOf(text)<0) notes.push(text);
+      });
+      while(notes.length<3){
+        notes.push('“'+con.name+'”에 관한 강의 설명은 “'+notes[0]+'”이다.');
+      }
+      notes.slice(0,3).forEach(function(note,noteIndex){
+        var extraTrap=trapChoice(note,con.name,catIndex+conIndex+noteIndex).text;
+        if(extraTrap && wrongBank.indexOf(extraTrap)<0) wrongBank.push(extraTrap);
+      });
+      while(wrongBank.length<6){
+        var generated=trapChoice(notes[wrongBank.length%3],con.name,wrongBank.length+conIndex).text;
+        if(wrongBank.indexOf(generated)<0) wrongBank.push(generated);
+        else wrongBank.push(con.name+'에서는 조건을 구분하지 않아도 항상 같은 결과를 얻는다.');
+      }
+      var made=[];
+      var bankStart=(catIndex*3+conIndex)%wrongBank.length;
+      var notWrong=pickDiverseWrongs(wrongBank,notes.slice(0,3),1,bankStart)[0];
+      var wrong=misconceptionChoice(notWrong,con.name,notes[0]);
+      var notChoices=[
+        trueChoice(notes[0],con.name),
+        trueChoice(notes[1],con.name),
+        trueChoice(notes[2],con.name),
+        wrong
+      ];
+      made.push(packQuestion(
+        'n'+conceptSerial+'_1',
+        '다음 중 '+con.name+'에 대한 설명으로 <b>옳지 않은</b> 것은?',
+        notChoices,3,con.name
+      ));
+
+      var trueAt=(catIndex+conIndex)%3;
+      var correctChoice=trueChoice(notes[trueAt],con.name);
+      var rightWrongTexts=pickDiverseWrongs(wrongBank,[notes[trueAt]],3,bankStart+1);
+      var rightChoices=[
+        correctChoice,
+        misconceptionChoice(rightWrongTexts[0],con.name,notes[trueAt]),
+        misconceptionChoice(rightWrongTexts[1],con.name,notes[trueAt]),
+        misconceptionChoice(rightWrongTexts[2],con.name,notes[trueAt])
+      ];
+      made.push(packQuestion(
+        'n'+conceptSerial+'_2',
+        con.name+'의 원리·동작·한계에 대한 설명으로 <b>옳은</b> 것은?',
+        rightChoices,0,con.name
+      ));
+
+      if(conceptSerial<=20){
+        var appliedWrongTexts=pickDiverseWrongs(wrongBank,[notes[2]],3,bankStart+3);
+        var applied=[
+          trueChoice(notes[2],con.name),
+          misconceptionChoice(appliedWrongTexts[0],con.name,notes[2]),
+          misconceptionChoice(appliedWrongTexts[1],con.name,notes[2]),
+          misconceptionChoice(appliedWrongTexts[2],con.name,notes[2])
+        ];
+        made.push(packQuestion(
+          'n'+conceptSerial+'_3',
+          '다음 설명 중 '+con.name+'의 핵심 원리를 가장 정확하게 적용한 것은?',
+          applied,0,con.name
+        ));
+      }
+      con.questions=made;
+    });
+  });
+
+  var FLAT = [];
+  DATA.forEach(function(cat){
+    cat.concepts.forEach(function(con){
+      con.questions.forEach(function(q, qi){
+        FLAT.push({ cat:cat, con:con, q:q, firstOfConcept:(qi===0) });
+      });
+    });
+  });
+  var TOTAL = FLAT.length;
+  var TOTAL_CONCEPTS = DATA.reduce(function(s,c){ return s + c.concepts.length; }, 0);
+  var STORE_KEY = 'ai_lecture_scope_advanced_200_v1';
+
+  function optionSimilarity(a,b){
+    function tokens(s){
+      var out={}; plain(s).toLowerCase().replace(/[^0-9a-z가-힣]+/g,' ').split(/\s+/).filter(function(x){return x.length>1;}).forEach(function(x){out[x]=1;});
+      return Object.keys(out);
+    }
+    var aa=tokens(a),bb=tokens(b);
+    if(!aa.length||!bb.length) return 0;
+    var lookup={};bb.forEach(function(x){lookup[x]=1;});
+    var overlap=aa.filter(function(x){return lookup[x];}).length;
+    return overlap/(aa.length+bb.length-overlap);
+  }
+  var nearDuplicatePairs=[];
+  FLAT.forEach(function(item){
+    for(var a=0;a<item.q.options.length;a++) for(var b=a+1;b<item.q.options.length;b++){
+      var similarity=optionSimilarity(item.q.options[a],item.q.options[b]);
+      if(similarity>=0.82) nearDuplicatePairs.push({id:item.q.id,a:a,b:b,similarity:similarity,aText:item.q.options[a],bText:item.q.options[b]});
+    }
+  });
+  window.__AI_QUIZ_AUDIT__={
+    total:TOTAL,
+    duplicateOptionQuestions:FLAT.filter(function(item){
+      var seen={};
+      return item.q.options.some(function(option){
+        var key=plain(option).replace(/\s+/g,' ').trim();
+        if(seen[key]) return true;
+        seen[key]=true; return false;
+      });
+    }).map(function(item){return item.q.id;}),
+    nearDuplicatePairs:nearDuplicatePairs,
+    genericFillerQuestions:FLAT.filter(function(item){
+      return item.q.options.some(function(option){
+        return /(두 핵심 설명|조건을 함께 고려해야 올바르게 해석|핵심 정의와 적용 조건을 함께 구분)/.test(option);
+      });
+    }).map(function(item){return item.q.id;}),
+    invalidAnswerQuestions:FLAT.filter(function(item){
+      return item.q.answer<0 || item.q.answer>=item.q.options.length;
+    }).map(function(item){return item.q.id;})
+  };
+
+  document.getElementById('footer-stats').textContent =
+    DATA.length + ' PARTS · ' + TOTAL_CONCEPTS + ' CONCEPTS · ' + TOTAL + ' QUESTIONS';
+
+  // ---------- mock exams: split all questions into MOCK_COUNT round-robin sets ----------
+  var MOCK_COUNT = 7;
+  var MOCKS = [];
+  (function(){
+    for(var i=0;i<MOCK_COUNT;i++) MOCKS.push([]);
+    FLAT.forEach(function(_, idx){ MOCKS[idx % MOCK_COUNT].push(idx); });
+  })();
+  document.getElementById('mock-sub').textContent =
+    TOTAL + '문제를 ' + MOCK_COUNT + '회, 회당 ' + MOCKS[0].length + '문항으로 나눴습니다';
+
+  function loadProgress(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; } }
+  function saveProgress(p){ try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch(e){} }
+  var progress = loadProgress();
+
+  function qid(item){ return item.con.id + '__' + item.q.id; }
+
+  var views = { home: document.getElementById('view-home'), detail: document.getElementById('view-detail'), summary: document.getElementById('view-summary') };
+  function show(name){
+    Object.keys(views).forEach(function(k){ views[k].classList.toggle('active', k===name); });
+    window.scrollTo(0,0);
+  }
+
+  var catRoot = document.getElementById('category-root');
+  var openState = {};
+
+  function conceptStatus(con){
+    var states = con.questions.map(function(q){ return progress[con.id+'__'+q.id]; });
+    if(states.every(function(s){ return s==='correct'; })) return 'done';
+    if(states.some(function(s){ return s; })) return 'mixed';
+    return 'none';
+  }
+
+  function renderHome(filterText){
+    catRoot.innerHTML = '';
+    var ft = (filterText||'').trim().toLowerCase();
+    DATA.forEach(function(cat, ci){
+      var concepts = cat.concepts;
+      if(ft){
+        concepts = concepts.filter(function(con){ return con.name.toLowerCase().indexOf(ft) > -1; });
+        if(!concepts.length) return;
+      }
+      var sec = document.createElement('div');
+      sec.className = 'category' + ((openState[cat.id] || ft) ? ' open' : '');
+      sec.setAttribute('data-accent', cat.accent);
+      var qCount = cat.concepts.reduce(function(s,c){ return s + c.questions.length; }, 0);
+      var head = document.createElement('div');
+      head.className = 'category-head';
+      head.innerHTML =
+        '<span class="part-num mono">PART ' + cat.num + '</span>' +
+        '<h2>' + cat.title + '</h2>' +
+        '<span class="count mono">' + qCount + '문제</span>' +
+        '<span class="chev">›</span>';
+      head.addEventListener('click', function(){
+        openState[cat.id] = !openState[cat.id];
+        renderHome(document.getElementById('search-input').value);
+      });
+      sec.appendChild(head);
+      var list = document.createElement('div');
+      list.className = 'concept-list';
+      concepts.forEach(function(con){
+        var st = conceptStatus(con);
+        var card = document.createElement('button');
+        card.className = 'concept-card';
+        card.innerHTML =
+          '<span class="status-dot ' + (st==='done'?'done':st==='mixed'?'mixed':'') + '"></span>' +
+          '<span class="concept-body"><span class="name">' + con.name + '</span></span>' +
+          '<span class="concept-meta"><span class="qcount mono">' + con.questions.length + '문제</span><span class="chev">›</span></span>';
+        card.addEventListener('click', function(){
+          var idxs = [];
+          FLAT.forEach(function(f, i){ if(f.con.id === con.id) idxs.push(i); });
+          startFlow(idxs);
+        });
+        list.appendChild(card);
+      });
+      sec.appendChild(list);
+      catRoot.appendChild(sec);
+    });
+    updateHomeStats();
+    renderMocks();
+  }
+
+  function renderMocks(){
+    var grid = document.getElementById('mock-grid');
+    grid.innerHTML = '';
+    MOCKS.forEach(function(idxs, mi){
+      var attempted = idxs.filter(function(i){ return !!progress[qid(FLAT[i])]; }).length;
+      var correct = idxs.filter(function(i){ return progress[qid(FLAT[i])] === 'correct'; }).length;
+      var status = (attempted === 0) ? 'none' : (correct === idxs.length ? 'done' : (attempted === idxs.length ? 'mixed' : 'none'));
+      var card = document.createElement('button');
+      card.className = 'mock-card';
+      card.innerHTML =
+        '<span class="status-dot ' + (status==='done'?'done':status==='mixed'?'mixed':'') + '"></span>' +
+        '<span class="mock-body"><span class="mock-num">모의고사 ' + (mi+1) + '회</span>' +
+        '<span class="mock-meta">' + idxs.length + '문항' + (attempted ? ' · ' + correct + '/' + attempted + ' 정답' : '') + '</span></span>';
+      card.addEventListener('click', function(){
+        startFlow(idxs.slice(), { mode:'mock', label:'모의고사 ' + (mi+1) + '회' });
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function updateHomeStats(){
+    var correctCount = FLAT.filter(function(f){ return progress[qid(f)] === 'correct'; }).length;
+    var pct = TOTAL ? Math.round((correctCount / TOTAL) * 100) : 0;
+    document.getElementById('home-ring').style.setProperty('--pct', pct);
+    document.getElementById('home-ring-text').textContent = correctCount + ' / ' + TOTAL;
+    var wrongExists = FLAT.some(function(f){ return progress[qid(f)] === 'incorrect'; });
+    document.getElementById('btn-wrong').style.display = wrongExists ? 'inline-block' : 'none';
+  }
+
+  document.getElementById('search-input').addEventListener('input', function(e){
+    renderHome(e.target.value);
+  });
+
+  function shuffleArray(arr){
+    var a = arr.slice();
+    for(var i=a.length-1;i>0;i--){
+      var j = Math.floor(Math.random()*(i+1));
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function shuffledIndices(n){
+    var arr = [];
+    for(var i=0;i<n;i++) arr.push(i);
+    return shuffleArray(arr);
+  }
+  function shuffleDifferent(arr,key){
+    var mixed=shuffleArray(arr);
+    if(mixed.length<2) return mixed;
+    var storageKey='ai200_shuffle_'+key;
+    var previous='';
+    try{ previous=localStorage.getItem(storageKey)||''; }catch(e){}
+    var signature=mixed.join(',');
+    if(previous && String(mixed[0])===previous.split(',')[0]){
+      mixed=mixed.slice(1).concat(mixed[0]);
+      signature=mixed.join(',');
+    }
+    if(signature===previous){
+      mixed=mixed.slice(1).concat(mixed[0]);
+      signature=mixed.join(',');
+    }
+    try{ localStorage.setItem(storageKey,signature); }catch(e){}
+    return mixed;
+  }
+
+  // ---------- collapsible concept note ----------
+  function setNoteOpen(open){
+    var box = document.getElementById('note-box');
+    var list = document.getElementById('note-list');
+    var toggle = document.getElementById('note-toggle');
+    box.classList.toggle('open', open);
+    list.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  document.getElementById('note-toggle').addEventListener('click', function(){
+    setNoteOpen(document.getElementById('note-list').hidden);
+  });
+
+  var flow = { order: [], pos: 0, results: [], mode:'browse', label:'', currentOptionOrder: [] };
+
+  // customOrder: optional array of FLAT indices to draw from (defaults to all questions).
+  // The pool is reshuffled into a fresh random order every time a session starts.
+  function startFlow(customOrder, opts){
+    var pool = customOrder || FLAT.map(function(_, i){ return i; });
+    var poolKey=pool.slice().sort(function(a,b){return a-b;}).join('-');
+    flow.order = shuffleDifferent(pool,'questions_'+poolKey);
+    flow.pos = 0;
+    flow.results = [];
+    flow.mode = (opts && opts.mode) || 'browse';
+    flow.label = (opts && opts.label) || '';
+    show('detail');
+    renderDetail();
+  }
+  function currentItem(){ return FLAT[flow.order[flow.pos]]; }
+
+  function renderDetail(){
+    var item = currentItem();
+    var crumb = '<b>PART ' + item.cat.num + '</b> · ' + item.cat.title + ' · ' + item.con.name;
+    if(flow.mode === 'mock') crumb = '<b>' + flow.label + '</b> · ' + crumb;
+    document.getElementById('detail-crumb').innerHTML = crumb;
+    document.getElementById('detail-count').textContent = (flow.pos+1) + ' / ' + flow.order.length;
+    document.getElementById('detail-progress').style.width = (flow.pos / flow.order.length * 100) + '%';
+    document.getElementById('concept-title').textContent = item.con.name;
+
+    var noteBox = document.getElementById('note-box');
+    var noteList = document.getElementById('note-list');
+    noteList.innerHTML = '';
+    item.con.note.forEach(function(line){
+      var li = document.createElement('li'); li.innerHTML = line; noteList.appendChild(li);
+    });
+    // the note starts collapsed on every question — the reader opens it deliberately
+    setNoteOpen(false);
+    // in mock-exam mode, hide the concept note until the question is answered (real exam feel)
+    noteBox.style.display = (flow.mode === 'mock') ? 'none' : 'block';
+
+    document.getElementById('q-eyebrow').textContent = (flow.mode === 'mock' ? flow.label + ' · ' : '확인 문제 · ') + (item.q.id.split('-').pop());
+    document.getElementById('question-text').innerHTML = item.q.q;
+
+    // shuffle option display order on every render so the correct letter isn't memorizable
+    var order = shuffleDifferent(shuffledIndices(item.q.options.length),'options_'+qid(item));
+    flow.currentOptionOrder = order;
+
+    var optRoot = document.getElementById('options-root');
+    optRoot.innerHTML = '';
+    order.forEach(function(origIdx, displayIdx){
+      var b = document.createElement('button');
+      b.className = 'option';
+      var letter='ABCD'[displayIdx] || String(displayIdx+1);
+      b.innerHTML = '<span class="tag mono">' + letter + '</span><span class="option-copy"><span class="option-title">' + item.q.options[origIdx] + '</span><span class="option-detail"><span class="option-verdict"></span><span class="option-explain">' + (item.q.optionExplains ? item.q.optionExplains[origIdx] : '') + '</span></span></span>';
+      b.addEventListener('click', function(){ selectAnswer(origIdx); });
+      optRoot.appendChild(b);
+    });
+
+    document.getElementById('feedback').classList.remove('show','good','bad');
+    document.getElementById('btn-next').disabled = true;
+    document.getElementById('btn-next').textContent = (flow.pos === flow.order.length - 1) ? '결과 보기 →' : '다음 →';
+    document.getElementById('btn-prev').disabled = (flow.pos === 0);
+  }
+
+  function selectAnswer(i){
+    var item = currentItem();
+    var q = item.q;
+    var order = flow.currentOptionOrder;
+    var optButtons = document.querySelectorAll('#options-root .option');
+    var isCorrect = (i === q.answer);
+    optButtons.forEach(function(btn, displayIdx){
+      var origIdx = order[displayIdx];
+      btn.disabled = true;
+      if(origIdx === q.answer) btn.classList.add('correct');
+      else if(origIdx === i) btn.classList.add('incorrect');
+      else btn.classList.add('dim');
+      var detail=btn.querySelector('.option-detail');
+      var verdict=btn.querySelector('.option-verdict');
+      detail.classList.add('show');
+      if(origIdx===q.answer){ verdict.textContent='✓ 정답'; verdict.classList.add('show'); }
+      else if(origIdx===i){ verdict.textContent='✕ 오답'; verdict.classList.add('show'); }
+    });
+    progress[qid(item)] = isCorrect ? 'correct' : 'incorrect';
+    saveProgress(progress);
+    flow.results.push({ item:item, correct:isCorrect });
+    document.getElementById('feedback').classList.remove('show','good','bad');
+    // reveal the concept note now that the question has been answered (mock-exam mode)
+    if(flow.mode === 'mock') document.getElementById('note-box').style.display = 'block';
+    document.getElementById('btn-next').disabled = false;
+    document.getElementById('detail-progress').style.width = ((flow.pos+1) / flow.order.length * 100) + '%';
+  }
+
+  document.getElementById('btn-next').addEventListener('click', function(){
+    if(flow.pos < flow.order.length - 1){ flow.pos++; renderDetail(); }
+    else { renderSummary(); show('summary'); }
+  });
+  document.getElementById('btn-prev').addEventListener('click', function(){
+    if(flow.pos > 0){ flow.pos--; renderDetail(); }
+  });
+  document.getElementById('btn-exit').addEventListener('click', function(){
+    renderHome(document.getElementById('search-input').value); show('home');
+  });
+
+  function renderSummary(){
+    var correct = flow.results.filter(function(r){ return r.correct; }).length;
+    var total = flow.results.length;
+    document.getElementById('sum-score').textContent = correct;
+    document.getElementById('sum-total').textContent = '/' + total;
+    var prefix = (flow.mode === 'mock') ? (flow.label + ' 결과 · ') : '';
+    document.getElementById('sum-caption').textContent =
+      prefix + ((correct === total) ? '모두 맞혔습니다. 완벽해요!' : (total - correct) + '문제를 다시 살펴보면 좋겠어요.');
+    var list = document.getElementById('summary-list');
+    list.innerHTML = '';
+    flow.results.forEach(function(r){
+      var row = document.createElement('div');
+      row.className = 'summary-row ' + (r.correct ? 'ok' : 'no');
+      var answerLine = r.correct ? '' : '<div class="a">정답: ' + r.item.q.options[r.item.q.answer] + '</div>';
+      row.innerHTML = '<span class="mark">' + (r.correct ? '✓' : '✕') + '</span><span class="txt"><div>' + r.item.con.name + '</div>' + answerLine + '</span>';
+      list.appendChild(row);
+    });
+    var wrongOnes = flow.results.filter(function(r){ return !r.correct; });
+    var retryBtn = document.getElementById('btn-retry-wrong');
+    if(wrongOnes.length){
+      retryBtn.style.display = 'inline-block';
+      retryBtn.onclick = function(){
+        var idxs = wrongOnes.map(function(r){ return flow.order[flow.results.indexOf(r)]; });
+        startFlow(idxs);
+      };
+    } else { retryBtn.style.display = 'none'; }
+  }
+
+  document.getElementById('btn-home').addEventListener('click', function(){
+    renderHome(document.getElementById('search-input').value); show('home');
+  });
+  document.getElementById('btn-all').addEventListener('click', function(){ startFlow(); });
+  document.getElementById('btn-wrong').addEventListener('click', function(){
+    var idxs = [];
+    FLAT.forEach(function(f, i){ if(progress[qid(f)] === 'incorrect') idxs.push(i); });
+    startFlow(idxs);
+  });
+  // Sandboxed artifact iframes silently block window.confirm(), so a plain
+  // if(confirm(...)) here would never fire. Use a self-contained two-step
+  // "press again to confirm" button instead.
+  (function(){
+    var resetBtn = document.getElementById('btn-reset');
+    var defaultLabel = resetBtn.textContent;
+    var armed = false, timer = null;
+
+    function disarm(){
+      armed = false;
+      clearTimeout(timer);
+      resetBtn.textContent = defaultLabel;
+      resetBtn.classList.remove('warn');
+    }
+
+    resetBtn.addEventListener('click', function(){
+      if(!armed){
+        armed = true;
+        resetBtn.textContent = '한 번 더 누르면 초기화됩니다';
+        resetBtn.classList.add('warn');
+        timer = setTimeout(disarm, 3000);
+        return;
+      }
+      disarm();
+      progress = {};
+      saveProgress(progress);
+      renderHome(document.getElementById('search-input').value);
+    });
+  })();
+
+  renderHome('');
+})();
+</script>

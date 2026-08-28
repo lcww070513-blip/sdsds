@@ -6,6 +6,7 @@ Qwen2.5-VL 기반 한국어 이미지 4지선다 VQA 과제의 베이스라인�
 ai-challenge/
 ├── solution.ipynb        # 학습 + 추론 + 제출 파일 생성 (메인)
 ├── eval_dev.py           # dev.csv 채점 (표준 라이브러리만 사용, 단독 실행 가능)
+├── RUNNING.md            # 5060 Ti 데스크탑 실행 순서 및 문제 해결
 ├── check_submission.py   # 제출 파일 점검 및 복구
 ├── text_only_probe.py    # 이미지 없이 텍스트만으로 낼 수 있는 점수 측정
 ├── train_text_model.py   # 텍스트 전용 모델 학습 + submission.csv 생성 (CPU, GPU 불필요)
@@ -13,6 +14,9 @@ ai-challenge/
 ```
 
 ## 실행 방법
+
+> GPU에서 처음 돌리신다면 **[RUNNING.md](RUNNING.md)** 를 먼저 보세요.
+> 5분짜리 스모크 테스트로 전 과정을 확인한 뒤 본 실행에 들어가는 순서입니다.
 
 `train.csv`, `dev.csv`, `test.csv`, `sample_submission.csv`와 이미지 폴더가 있는
 캐글 데이터 폴더에서 `solution.ipynb`를 열고, **설정** 셀의 `DATA_DIR`만 맞춘 뒤 위에서부터 실행합니다.

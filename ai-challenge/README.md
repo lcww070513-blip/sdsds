@@ -4,8 +4,9 @@ Qwen2.5-VL 기반 한국어 이미지 4지선다 VQA 과제의 베이스라인�
 
 ```text
 ai-challenge/
-├── solution.ipynb   # 학습 + 추론 + 제출 파일 생성 (메인)
-├── eval_dev.py      # dev.csv 채점 (표준 라이브러리만 사용, 단독 실행 가능)
+├── solution.ipynb        # 학습 + 추론 + 제출 파일 생성 (메인)
+├── eval_dev.py           # dev.csv 채점 (표준 라이브러리만 사용, 단독 실행 가능)
+├── check_submission.py   # 제출 파일 점검 및 복구
 └── README.md
 ```
 
@@ -30,6 +31,51 @@ IMAGE_SIZE = 448        # VRAM 부족하면 384
 python eval_dev.py dev.csv              # dev 어노테이션 구조 요약
 python eval_dev.py dev.csv preds.csv    # 예측 채점
 ```
+
+## "Submission contains null values" 가 나올 때
+
+캐글의 이 메시지는 **answer 칸이 비어 있다**는 뜻입니다. 먼저 어디가 비었는지부터 확인하세요.
+
+```bash
+python check_submission.py sample_submission.csv submission.csv
+```
+
+빈 칸 수, 누락·중복·불필요한 id, 답 분포를 한 번에 찍어줍니다. 복구까지 하려면:
+
+```bash
+python check_submission.py sample_submission.csv submission.csv --fix fixed.csv
+```
+
+`sample_submission.csv`의 id와 순서를 기준으로 다시 쓰고, 그래도 비는 칸은 `--fill` 값
+(기본 `d`)으로 채웁니다. 원인은 대개 다음 셋 중 하나입니다.
+
+**1. `sample_submission.csv`를 그대로 제출한 경우 (가장 흔함)**
+
+이 파일은 5,074행 전부 answer가 비어 있는 **빈 양식**입니다. 추론 결과로 채워야 제출할 수 있습니다.
+
+```text
+id,answer
+test_0001.jpg,      <- 비어 있음
+test_0002.jpg,
+```
+
+**2. id 표기가 서로 다른 경우**
+
+`test.csv`의 id가 `test_0001`인데 `sample_submission.csv`는 `test_0001.jpg`라면
+`submission["id"].map(pred_map)`의 결과가 **전부 NaN**이 됩니다. 행 수는 맞는데 답만 전부 비는 형태라
+눈으로는 잘 안 보입니다. `check_submission.py`가 이 경우를 따로 짚어주고, `--fix`로 맞춰 씁니다.
+`solution.ipynb`도 이제 표기가 다르면 정규화 매칭으로 복구하고 경고를 출력합니다.
+
+**3. 추론이 중간에 끊긴 경우**
+
+`test_preds` 길이가 `test.csv` 행 수보다 적으면 뒷부분이 빕니다. 노트북의 제출 셀이
+추론 결과 수와 test 행 수를 함께 출력하므로 바로 확인됩니다.
+
+> 참고로 v3 베이스라인의 제출 경로는 `content/submission.csv`(앞에 `/`가 없는 상대경로)라
+> 데스크탑에서는 현재 폴더 아래 `content` 폴더를 찾습니다. 저장 위치도 함께 확인해 보세요.
+
+`solution.ipynb`는 빈 값이나 `a/b/c/d` 아닌 값이 있으면 **저장하기 전에 `assert`로 멈추므로**
+정상적으로 끝까지 실행됐다면 null이 포함된 파일이 나오지 않습니다.
 
 ## v3에서 무엇을 고쳤나
 
@@ -121,6 +167,8 @@ v4는 매 epoch `dev.csv`로 **실제 정확도**를 재고, 학습 전 zero-sho
 확인한 것은 다음과 같습니다.
 
 - `eval_dev.py`를 실제 `dev.csv`(4,413행)로 실행 — 위 표의 수치가 그 결과입니다.
+- `check_submission.py`를 실제 `sample_submission.csv`(5,074행)와 4가지 상황
+  (전부 빈 파일 / 정상 / id 표기 불일치 / 일부만 빈 파일)에서 실행 — 탐지와 `--fix` 복구 모두 확인
 - 노트북 전체 코드 셀의 파이썬 구문 검사 통과
 - 라벨 마스킹 인덱스 산술을 무작위 길이·배치 2,000회로 검증
   (정답 구간만 학습 대상이 되고 패딩·프롬프트가 새지 않는지)

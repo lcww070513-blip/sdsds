@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# 데이터 및 산출물 (캐글에서 받아 로컬에 두는 것들)
+*.zip
+train/
+dev/
+test/
+train.csv
+dev.csv
+test.csv
+sample_submission.csv
+submission*.csv
+qwen2_5_vl_lora/
+
+# 생성된 제출 파일 중 저장소에 올려두는 것 (다운로드용)
+!ai-challenge/outputs/
+!ai-challenge/outputs/*.csv

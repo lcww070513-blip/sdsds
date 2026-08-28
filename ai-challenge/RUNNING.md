@@ -5,6 +5,46 @@
 
 ---
 
+## -1. 데이터 압축 풀기
+
+대회 데이터가 **암호 걸린 zip 안에 또 zip**으로 들어있는 경우가 있습니다
+(`16-1-ai-data.zip` 안에 `ssafy-16-1-ai-8-28.zip` 1.87GB).
+
+먼저 구조와 암호화 방식을 확인하세요.
+
+```powershell
+python extract_data.py 16-1-ai-data.zip --inspect
+```
+
+그 다음 비밀번호를 넣어 풉니다. 내부 zip까지 이어서 풀고, 끝나면 csv 4개와
+이미지 폴더가 제대로 나왔는지 확인한 뒤 `DATA_DIR`에 넣을 경로를 출력해 줍니다.
+
+```powershell
+python extract_data.py 16-1-ai-data.zip --out ai-data
+```
+
+**비밀번호는 캐글 대회 페이지나 교육 공지에 있습니다.** 저는 알 수 없습니다.
+
+### AES 암호화라면
+
+`--inspect`가 `AES (파이썬 기본 zipfile로는 불가)`라고 하면 파이썬 기본 모듈로는 못 풉니다.
+둘 중 하나를 하세요.
+
+```powershell
+pip install pyzipper        # 설치하면 위 스크립트가 그대로 처리
+```
+
+또는 **7-Zip**으로 직접 (가장 확실합니다):
+zip 우클릭 → 7-Zip → "여기에 압축 풀기" → 비밀번호 입력 → 나온 내부 zip도 같은 방식으로 한 번 더.
+
+### 주의
+
+- 압축 해제에 **4GB 이상 여유 공간**이 필요합니다. 스크립트가 여유 디스크를 먼저 찍어줍니다.
+- 실패한 채로 남은 `ai-data` 폴더가 있으면 지우고 다시 시작하세요.
+- Downloads 폴더는 파일이 많아 느립니다. `C:\ai-challenge` 같은 짧은 경로를 권합니다.
+
+---
+
 ## 0. 시작 전 체크
 
 VSCode에서 `solution.ipynb`를 열고 우측 상단 커널이 **`baseline4`** 인지 확인하세요.

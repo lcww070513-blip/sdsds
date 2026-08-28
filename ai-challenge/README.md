@@ -7,6 +7,7 @@ ai-challenge/
 ├── solution.ipynb        # 학습 + 추론 + 제출 파일 생성 (메인)
 ├── eval_dev.py           # dev.csv 채점 (표준 라이브러리만 사용, 단독 실행 가능)
 ├── RUNNING.md            # 5060 Ti 데스크탑 실행 순서 및 문제 해결
+├── extract_data.py       # 암호 걸린 대회 데이터 zip 해제 (중첩 zip, AES 지원)
 ├── check_submission.py   # 제출 파일 점검 및 복구
 ├── text_only_probe.py    # 이미지 없이 텍스트만으로 낼 수 있는 점수 측정
 ├── train_text_model.py   # 텍스트 전용 모델 학습 + submission.csv 생성 (CPU, GPU 불필요)
